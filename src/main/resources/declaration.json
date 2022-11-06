@@ -1,72 +1,115 @@
 {
-  "numero_de_permis": "S0001",
+  "ordre": "Psychologues",
+  "numero_de_permis": "A0001",
   "cycle": "2021-2023",
   "heures_transferees_du_cycle_precedent": 2,
   "activites": [
     {
-      "description": "Cours sur la déontologie",
+      "description": "Cours sur la déontologie1",
       "categorie": "cours",
-      "heures": 14,
+      "heures": 1,
+      "date": "2021-06-01"
+    },
+    {
+      "description": "Cours sur la déontologie2",
+      "categorie": "cours",
+      "heures": 1,
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Cours sur la déontologie3",
+      "categorie": "cours",
+      "heures": 16,
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Presentation1",
+      "categorie": "conference",
+      "heures": 4,
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Presentation2",
+      "categorie": "lecture dirigee",
+      "heures": 4,
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Presentation3",
+      "categorie": "lecture dirigee",
+      "heures": 6,
       "date": "2022-03-20"
     },
     {
       "description": "Cours sur la déontologie",
-      "categorie": "cours",
+      "categorie": "lecture dirigee",
+      "heures": 6,
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Cours sur la déontologie",
+      "categorie": "conference",
       "heures": 4,
       "date": "2022-03-20"
     },
     {
       "description": "Cours sur la déontologie",
-      "categorie": "cours",
-      "heures": 6,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "projet de recherche",
-      "heures": 14,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "projet de recherche",
-      "heures": 24,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "projet de recherche",
-      "heures": 13,
+      "categorie": "seminaire",
+      "heures": 3,
       "date": "2022-03-20"
     },
     {
       "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "séminaire",
+      "categorie": "seminaire",
       "heures": 10,
-      "date": "2022-01-07"
+      "date": "2022-03-20"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "rédaction professionnelle",
+      "categorie": "projet de recherche",
       "heures": 6,
-      "date": "2022-10-22"
+      "date": "2022-03-20"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne1",
+      "categorie": "redaction professionnelle",
+      "heures": 6,
+      "date": "2019-06-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne1",
+      "categorie": "redaction professionnelle",
+      "heures": 6,
+      "date": "2019-06-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne2",
+      "categorie": "redaction professionnelle",
+      "heures": 6,
+      "date": "2022-06-01"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne2",
+      "categorie": "redaction professionnelle",
+      "heures": 6,
+      "date": "2022-06-01"
     },
     {
       "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
       "categorie": "groupe de discussion",
       "heures": 6,
+      "date": "2022-02-29"
+    },
+    {
+      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "groupe de discussion",
+      "heures": -1,
       "date": "2022-04-01"
     },
     {
       "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
       "categorie": "groupe de discussion",
-      "heures": 16,
-      "date": "2022-04-01"
-    },
-    {
-      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "groupe de discussion",
-      "heures": 26,
+      "heures": 0,
       "date": "2022-04-01"
     },
     {

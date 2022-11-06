@@ -1,10 +1,12 @@
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
+import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 public class Geologues {
 
@@ -20,6 +22,8 @@ public class Geologues {
     private final int HEURE_GROUPE_DE_DISCUSSION_MIN = 1 ;
     private final int HEURE_GROUPE_DE_REDACTION_PROF_MIN = 17 ;
     ArrayList<Object> jsonObjet = new ArrayList<>();
+    public static final ArrayList<String> CATEGORIES_17H_MIN = new ArrayList<> (List.of( "atelier",
+            "seminaire", "colloque", "conference", "lecture dirigee" ));
 
 
     public Geologues() throws ParseException {
@@ -28,61 +32,68 @@ public class Geologues {
 
     public int calculerHeuresCours() throws ParseException{
         int nbrHeures = 0;
-        JSONArray jsonArray = ( JSONArray ) AnalyseurJson.jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            if ( AnalyseurJson.estEntierPositif( activites.get( "heures" ) ) ) {
-                if ( (( String ) activites.get( "categorie" )).equals( "cours" ) && AnalyseurJson.validerDate( ( String ) activites.get( "date" ), DATE_AVANT_GEO, DATE_APRES_GEO ) )
-                    nbrHeures = nbrHeures + AnalyseurJson.validerHeureMax( (int ) activites.get( "heures" ) , HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE );
-            }
+        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject) arrayObj;
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && ((String)activites.get("categorie")).equals("cours")
+                    && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                    nbrHeures += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
         }
         return nbrHeures;
     }
     public int calculerHeuresProjetDeRech() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = ( JSONArray ) AnalyseurJson.jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
+        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
             JSONObject activites = ( JSONObject ) arrayObj;
-            if ( AnalyseurJson.estEntierPositif( activites.get( "heures" ) ) ) {
-                if ( (( String ) activites.get( "categorie" )).equals( "projet de recherche" ) && AnalyseurJson.validerDate( ( String ) activites.get( "date" ), DATE_AVANT_GEO, DATE_APRES_GEO ) )
-                    nbrHeure = nbrHeure + AnalyseurJson.validerHeureMax( (int ) activites.get( "heures" ) , HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE );
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && ((String)activites.get("categorie")).equals
+                    ("projet de recherche") && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
             }
-        }
         return nbrHeure;
     }
     public int calculerHeuresGroupeDeDiscussion() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = ( JSONArray ) AnalyseurJson.jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            if ( AnalyseurJson.estEntierPositif( activites.get( "heures" ) ) ) {
-                if ( (( String ) activites.get( "categorie" )).equals( "groupe de discussion" ) && AnalyseurJson.validerDate( ( String ) activites.get( "date" ), DATE_AVANT_GEO, DATE_APRES_GEO ) )
-                    nbrHeure = nbrHeure + AnalyseurJson.validerHeureMax( (int ) activites.get( "heures" ) , HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE );
-            }
+        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject) arrayObj;
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && (( String ) activites.get( "categorie" ))
+                    .equals( "groupe de discussion" ) && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax( (int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
         }
         return nbrHeure;
     }
     public int calculerHeuresPresentation() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = ( JSONArray ) AnalyseurJson.jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            if ( AnalyseurJson.estEntierPositif( activites.get( "heures" ) ) ) {
-                if ( (( String ) activites.get( "categorie" )).equals( "présentation" ) && AnalyseurJson.validerDate( ( String ) activites.get( "date" ), DATE_AVANT_GEO, DATE_APRES_GEO ) )
-                    nbrHeure = nbrHeure + AnalyseurJson.validerHeureMax( (int ) activites.get( "heures" ) , HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE );
-            }
+        JSONArray jsonArray = (JSONArray)AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject)arrayObj;
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && ((String)activites.get("categorie"))
+                    .equals("presentation") && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
         }
         return nbrHeure;
     }
     public int calculerHeuresRedactionProf() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = ( JSONArray ) AnalyseurJson.jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            if ( AnalyseurJson.estEntierPositif( activites.get( "heures" ) ) ) {
-                if ( (( String ) activites.get( "categorie" )).equals( "rédaction professionnelle" ) && AnalyseurJson.validerDate( ( String ) activites.get( "date" ), DATE_AVANT_GEO, DATE_APRES_GEO ) )
-                    nbrHeure = nbrHeure + AnalyseurJson.validerHeureMax( (int ) activites.get( "heures" ) , HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE );
+        JSONArray jsonArray = (JSONArray)AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject) arrayObj;
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && ((String)activites.get("categorie"))
+                    .equals("redaction professionnelle") && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
             }
+        return nbrHeure;
+    }
+    public int calculerHeuresListeMin17 () throws ParseException{
+        int nbrHeure = 0;
+        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject) arrayObj;
+            if (AnalyseurJson.estEntierPositif(activites.get("heures")) && AnalyseurJson.verifierCategoriesExiste
+                    (CATEGORIES_17H_MIN,(String) activites.get("categorie")) && AnalyseurJson.validerDate
+                    ((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
+                nbrHeure = nbrHeure + AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
         }
         return nbrHeure;
     }
@@ -93,9 +104,9 @@ public class Geologues {
      * @return msgErreur si le nombre d'heures n'est pas valide.
      * @throws ParseException
      */
-    public String msgErreurCategoCours () throws ParseException {
+    public String msgErreurCategoCours () throws ParseException, ProjetException, IOException {
         String msgErreur = "";
-        if ( !AnalyseurJson.validerHeureMinAtteinte (calculerHeuresCours(), HEURE_COURS_MIN) ) {
+        if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCours(), HEURE_COURS_MIN)) {
             msgErreur = "Le nombre d'heures déclarées dans la categories cours est de " + calculerHeuresCours() +
                     ". Il faut avoir au moins 22 heures dans cette catégorie.";
         }

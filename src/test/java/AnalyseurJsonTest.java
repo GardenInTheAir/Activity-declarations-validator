@@ -1,20 +1,32 @@
-import net.sf.json.JSONObject;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Date;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 class AnalyseurJsonTest {
     public static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    AnalyseurJson fichier;
+
+       @BeforeEach
+       void setUp () throws ProjetException, ParseException, IOException {
+
+           fichier = new AnalyseurJson("src/main/resources/declaration.json");
+           fichier.recupererJson();
+
+       }
+
+       @AfterEach
+       void tearDown (){
+           fichier = null;
+       }
+
+    AnalyseurJsonTest() {
+    }
 
     @Test
     void testerDateValide () throws ParseException {
@@ -23,13 +35,12 @@ class AnalyseurJsonTest {
         Assertions.assertTrue(AnalyseurJson.validerDate("2022-06-01", DATE_AVANT, DATE_APRES ));
     }
     @Test
-    void testerVerifierDate ( ) throws ParseException {
+    void testerVerifierDate ( ) {
         Assertions.assertFalse(AnalyseurJson.verifierDate ("2020-13-30"));
     }
     @Test
-    void testervaliderCycle() throws ProjetException, ParseException, IOException {
-        AnalyseurJson fichier = new AnalyseurJson("src/main/resources/declaration.json");
-        fichier.recupererJson();
+    void testerValiderCycle() {
+
         Assertions.assertFalse(fichier.validerCycle("2021-2022"));
     }
     @Test
@@ -37,22 +48,32 @@ class AnalyseurJsonTest {
         Assertions.assertFalse(AnalyseurJson.verifierCategoriesExiste(AnalyseurJson.CATEGORIES, "voyage"));
     }
     @Test
-    void testerStatusComplet() throws ProjetException, ParseException, IOException {
-        AnalyseurJson fichier = new AnalyseurJson("src/main/resources/declaration.json");
-        fichier.recupererJson();
-        Assertions.assertFalse(fichier.statusComplet(42, 41,"2021-2023"));
+    void testerStatusComplet() {
+        int min = 41;
+        int nbr = 42;
+        Assertions.assertTrue(AnalyseurJson.statusComplet(min, nbr));
     }
     @Test
-    void testervaliderHeureMax () {
-        int nbrMax = 100;
-        int nbr = 900;
-        Assertions.assertEquals(100, AnalyseurJson.validerHeureMax(nbr, nbrMax));
+    void testerEstChiffres () {
+
+        Assertions.assertTrue(AnalyseurJson.estChiffres("01234"));
+    }
+    @Test
+    void testerValiderHeureMax () {
+        int nbrMax = 10;
+        int nbr = 100;
+        Assertions.assertEquals(10, AnalyseurJson.validerHeureMax(nbr, nbrMax));
     }
     @Test
     void testerValiderHeureMinAtteinte () {
-        int nbrMax = 1000;
-        int nbr = 900;
-        Assertions.assertFalse( AnalyseurJson.validerHeureMinAtteinte(nbr, nbrMax));
+        int nbrMin = 1000;
+        int nbr = 1000;
+        Assertions.assertTrue( AnalyseurJson.validerHeureMinAtteinte(nbr, nbrMin));
+    }
+    @Test
+    void testerValiderDescriptionActivites() {
+
+        Assertions.assertTrue(fichier.validerDescriptionActivites());
     }
     @Test
     void testerEstEntierPositif () {
@@ -60,23 +81,44 @@ class AnalyseurJsonTest {
         Assertions.assertTrue( AnalyseurJson.estEntierPositif(objet));
     }
     @Test
-    void testervaliderNumDePermis () throws IOException, ProjetException, ParseException {
-        AnalyseurJson fichier = new AnalyseurJson("src/main/resources/declaration.json");
-        fichier.recupererJson();
+    void testerValiderNumDePermis ()  {
+
         Assertions.assertTrue(AnalyseurJson.validerNumero_De_Permis ());
     }
     @Test
-    void testerRecupererActiviteNonReconnues() throws IOException, ProjetException, ParseException {
-        AnalyseurJson fichier = new AnalyseurJson("src/main/resources/declaration.json");
-        fichier.recupererJson();
-        Assertions.assertNotNull(fichier.recupererActiviteNonReconnues());
+    void testerRecupererActiviteNonReconnues() {
+
+        Assertions.assertFalse( fichier.recupererActiviteNonReconnues().isEmpty());
         System.out.println(fichier.recupererActiviteNonReconnues());
     }
     @Test
-    void testerHeuresManquantes() {
-        int heureCycleMin;
-        int heuresDeChaqueCycle;
-        String cycle;
-        Assertions.assertEquals(0,AnalyseurJson.heuresManquantes());
+    void testerHeuresManquantes() throws ProjetException, ParseException {
+
+        int heureCycleMin = 42;
+        int heuresDeChaqueCycle = 40;
+
+        Assertions.assertEquals(2,AnalyseurJson.heuresManquantes(heureCycleMin,heuresDeChaqueCycle));
     }
+    @Test
+    void testerRecupererOrdre() {
+
+        String str = "Psychologues";
+
+        Assertions.assertEquals(str, fichier.recupererOrdre());
+    }
+   @Test
+    void testerValiderChampHeuresTrans () {
+
+       Assertions.assertFalse(fichier.validerChampHeuresTrans());
+   }
+   @Test
+    void testerValiderTouteHeuresActivites ()  {
+
+       Assertions.assertTrue(fichier.validerTouteHeuresActivites());
+   }
+   @Test
+    void testerStatusCompletPsycho () {
+
+        Assertions.assertFalse(fichier.statusCompletPsycho());
+   }
 }
