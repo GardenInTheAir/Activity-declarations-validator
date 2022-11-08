@@ -22,9 +22,6 @@ public class Executable {
             Geologues geo = new Geologues();
             try {
                 fichier.recupererJson();
-                System.out.println( geo.calculerHeuresProjetDeRech());
-                System.out.println( geo.calculerHeuresCours());
-                System.out.println( geo.calculerHeuresGroupeDeDiscussion());
                 System.out.println(geo.msgErreurCategoCours());
             } catch (FileNotFoundException e) {
                 throw new ProjetException("Erreur : chemin invalide ou fichier JSON mal formé....!");

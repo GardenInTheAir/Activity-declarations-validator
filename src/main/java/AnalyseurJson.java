@@ -11,6 +11,7 @@ import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Iterator;
 import java.util.List;
 
 
@@ -30,9 +31,11 @@ public class AnalyseurJson {
 
     public static Date DATE_AVANT;
     public static Date DATE_APRES;
+    public static final String PSYCHO_CYCLE = "2021-2023";
     public static final ArrayList<String> CATEGORIES = new ArrayList<> (List.of("cours", "atelier",
-            "séminaire", "colloque", "conference", "lecture dirigee", "présentation",
-            "groupe de discussion", "projet de recherche", "rédaction professionnelle"));
+            "seminaire", "colloque", "conference", "lecture dirigee", "presentation",
+            "groupe de discussion", "projet de recherche", "redaction professionnelle"));
+    public static ArrayList<String> msgErreurs = new ArrayList<> ();
 
     // ----------------------- Le constructeur ---------------------------------
 
@@ -41,7 +44,7 @@ public class AnalyseurJson {
      * @param fichierEntrer: le fichier JSON à analyser.
      * @throws ParseException
      */
-    public AnalyseurJson (String fichierEntrer) throws ParseException,ProjetException {
+    public AnalyseurJson ( String fichierEntrer ) throws ParseException,ProjetException {
         this.fichierEntrer = fichierEntrer;
         this.jsonObj = null;
     }
@@ -52,7 +55,7 @@ public class AnalyseurJson {
      * @throws JSONException
      * @throws IOException
      */
-    public void recupererJson() throws JSONException,IOException {
+    public void recupererJson () throws JSONException,IOException {
         String stringJson = IOUtils.toString(new FileInputStream(this.fichierEntrer), "UTF-8");
         JSONObject jsonObj = (JSONObject) JSONSerializer.toJSON(stringJson);
         this.jsonObj = jsonObj;
@@ -63,13 +66,26 @@ public class AnalyseurJson {
      * @param cycle : le cycle à valider sous forme d'une chaine de caractere
      * @return cycleValide : true si le cycle est valide et false sinon
      */
-    public static boolean validerCycle(String cycle) {
+    public static boolean validerCycle ( String cycle ) {
         boolean cycleValide = true;
         String estCycle =  jsonObj.getString( "cycle" );
         if ( ! cycle.equals ( estCycle ) )  {
             cycleValide = false;
         }
         return cycleValide;
+    }
+    public static boolean validerDescriptionActivites() {
+        boolean descriptionValide = true;
+        JSONArray jsonArray = ( JSONArray ) jsonObj.get( "activites" );
+        for ( Object arrayObj : jsonArray ) {
+            JSONObject activites = ( JSONObject ) arrayObj;
+            String description = ( String ) activites.get( "description" );
+            if ( description.length() < 20 ) {
+                descriptionValide = false;
+            }
+        }
+
+        return descriptionValide;
     }
 
     /**
@@ -80,11 +96,11 @@ public class AnalyseurJson {
      * @return dat: true si la date est valide, false sinon
      * @throws ParseException
      */
-    public static boolean validerDate(String dateString, Date dateAvant, Date dateApres) throws ParseException{
+    public static boolean validerDate( String dateString, Date dateAvant, Date dateApres ) throws ParseException{
 
         boolean dat = false;
         Date date = dateFormat.parse( dateString );
-        if ( verifierDate (dateString) && ( date.before( dateApres ) && date.after( dateAvant ) ) ){
+        if ( verifierDate ( dateString ) && ( date.before( dateApres ) && date.after( dateAvant ) ) ){
             dat = true;
         }
         return dat ;
@@ -95,12 +111,12 @@ public class AnalyseurJson {
      * @param date : la date à valider sous forme d'une chaine de caractere
      * @return true si la date est vallide false sinon
      */
-    public static boolean verifierDate (String date) {
+    public static boolean verifierDate ( String date ) {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd");
-        format.setLenient(false);
+        format.setLenient( false );
         try {
-            Date dat = format.parse(date);
-        } catch (ParseException e) {
+            Date dat = format.parse( date );
+        } catch ( ParseException e ) {
             return false;
         }
         return true;
@@ -112,27 +128,45 @@ public class AnalyseurJson {
      * @param liste : une liste de String
      * @return isValide : true si categ existe dans liste, false sinon.
      */
-    public static boolean verifierCategoriesExiste(ArrayList<String> liste, String categ){
+    public static boolean verifierCategoriesExiste ( ArrayList<String> liste, String categ ){
 
         boolean estValide = liste.contains( categ );
         return estValide;
     }
 
-    /**
-     *  cette methode verifie si la formation est complete.
-     * @param heureCycleMin : le nombre d'heure minimum pour que le cycle soit valide de type int
-     * @param cycle : le cycle a valider de type String
-     * @param heuresCumuleDansChaqueCycle : le nombre d'heur de chaque cycle
-     * @return estComplet true si le cycle est valide, false sinon
-     * @throws ParseException
-     */
-    public static boolean statusComplet(int heureCycleMin, int heuresCumuleDansChaqueCycle, String cycle) throws ParseException,ProjetException{
-        boolean estComplet = false;
-        if (heuresCumuleDansChaqueCycle >= heureCycleMin && validerCycle( cycle ) ){
-            estComplet = true;
+
+    public static boolean validerChampHeuresTrans() {
+        boolean champExiste = false;
+        Iterator keys = jsonObj.keys();
+        while( keys.hasNext() ) {
+            String currentDynamicKey = ( String )keys.next();
+            if ( currentDynamicKey.equals( "heures_transferees_du_cycle_precedent" )) {
+                champExiste = true;
+            }
         }
-        return estComplet;
+        return champExiste;
     }
+   public static boolean validerFormatEtExigencePsychoGeo() {
+        msgErreurs.add( "Le format du fichier et/ou les exigences des champs ne sont pas respectés." );
+        return (! validerChampHeuresTrans() ) && validerDescriptionActivites() && validerNumero_De_Permis() && validerTouteHeuresActivites();
+    }
+
+    public static boolean statusCompletPsycho() {
+        return validerFormatEtExigencePsychoGeo() && validerCycle( PSYCHO_CYCLE );
+    }
+    public static boolean validerTouteHeuresActivites() {
+        boolean heureValide = true;
+        JSONArray jsonArray = (JSONArray) jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = (JSONObject) arrayObj;
+            int heures = (int) activites.get("heures");
+            if (!(estEntierPositif(heures))) {
+                heureValide = false;
+            }
+        }
+        return heureValide;
+    }
+
     /**
      * cette methode permet de verifier si l'heure entrée en paramètre est
      * inférieure ou égale à l'heure maximum entrée aussi en paramétre.
@@ -164,13 +198,27 @@ public class AnalyseurJson {
         }
         return heureEstValide;
     }
+    /**
+     *  cette methode verifie si la formation est complete.
+     * @param heureCycleMin : le nombre d'heure minimum pour que le cycle soit valide de type int
+     * @param heuresCumule : le nombre d'heur de chaque cycle
+     * @return estComplet true si le cycle est valide, false sinon
+     * @throws ParseException
+     */
+    public static boolean statusComplet (int heureCycleMin, int heuresCumule) {
+        boolean estComplet = false;
+        if ( heuresCumule >= heureCycleMin ){
+            estComplet = true;
+        }
+        return estComplet;
+    }
 
     /**
      * Cette methode valide si un objet est un entier superieur strictement à 0
      * @param objet : l'objet a testéde type Object
      * @return: true si l'Objet est un entier positive strictement, false sinon
      */
-    public static boolean estEntierPositif(Object objet) {
+    public static boolean estEntierPositif ( Object objet ) {
 
         return objet instanceof Integer && ( int ) objet > 0;
     }
@@ -179,7 +227,8 @@ public class AnalyseurJson {
      * methode pour recuperer l'ordre en question.
      * @return l'ordre en question recupere du fichier d'entre.
      */
-    public String recupererOrdre() {
+    public static String recupererOrdre() {
+
         return jsonObj.getString("ordre");
     }
 
@@ -193,7 +242,7 @@ public class AnalyseurJson {
         String numDePermi =  jsonObj.getString( "numero_de_permis" );
         String numero = numDePermi.substring( 1 );
         if ( numDePermi.length() == 5 && ( numDePermi.charAt(0) == 'A' || numDePermi.charAt(0) == 'R' ||
-                numDePermi.charAt(0) == 'S' || numDePermi.charAt(0) == 'Z' ) && estEntier ( numero ) ) {
+                numDePermi.charAt(0) == 'S' || numDePermi.charAt(0) == 'Z' ) && estChiffres( numero ) ) {
             numDePermisValide = true;
         }
         return numDePermisValide;
@@ -203,9 +252,9 @@ public class AnalyseurJson {
      * @param str : la chaine de caractere a testé de type Object
      * @return: true si l'Objet est un entier, false sinon
      */
-    public static boolean estEntier(String str) {
+    public static boolean estChiffres ( String str ) {
 
-        return str.matches("\\d*(\\.\\d+)?");
+        return  str.matches("[0-9]+");
     }
 
     /**
@@ -229,12 +278,36 @@ public class AnalyseurJson {
      *@return heuresManquantes qui est le nombre d'heures à completer
      *@throws ParseException
      */
-    public int heuresManquantes ( int heureCycleMin, int heuresDeChaqueCycle, String cycle ) throws ParseException,ProjetException {
+    public static int heuresManquantes(int heureCycleMin, int heuresDeChaqueCycle) throws ParseException,ProjetException {
         int heuresManquantes = 0;
-        if ( !statusComplet( heureCycleMin, heuresDeChaqueCycle, cycle ) ) {
+        if ( !statusComplet( heureCycleMin, heuresDeChaqueCycle ) ) {
             heuresManquantes = heureCycleMin - heuresDeChaqueCycle;
         }
         return heuresManquantes;
+    }
+    /**
+     * cette méthode permet de calculer les heures des activitées dans les
+     * listes CATEGORIES_23H et CATEGORIES_17H.
+     * @return nbrHeure le nombre d'heures des activités dans les listes
+     *      CATEGORIES_23H et CATEGORIES_17H.
+     * @throws ParseException
+     */
+    public int calculerHeuresActivitesSecondaires() throws ParseException{
+        int nbrHeure = 0 ;
+        JSONArray jsonArray = ( JSONArray ) jsonObj.get("activites");
+        for (Object arrayObj : jsonArray) {
+            JSONObject activites = ( JSONObject ) arrayObj;
+            Object heures =  activites.get("heures");
+            if (estEntierPositif( heures ) && validerDate( ( String ) activites.get( "date" ), DATE_AVANT, DATE_APRES ) ) {
+                String categoValide = ( String ) activites.get( "categorie" );
+                if (verifierCategoriesExiste( CATEGORIES_23H, categoValide ) ) {
+                    //nbrHeure = nbrHeure + validerHeureMax((int)heures, HEURE_PRESENTA_PROJ_RECH_MAX);
+                } else if (verifierCategoriesExiste(CATEGORIES_17H, categoValide)) {
+                    // nbrHeure = nbrHeure + validerHeureMax((int)heures, HEURE_GRP_DISC_REDA_PROF_MAX);
+                }
+            }
+        }
+        return nbrHeure ;
     }
 
 
@@ -249,7 +322,7 @@ public class AnalyseurJson {
      * descriptions qui ne seront pas compter.
      * @throws ParseException
      */
-    public static ArrayList<Object> extraireDate(Date dateAvant, Date dateApres) throws ParseException {
+    public static ArrayList<Object> extraireDate ( Date dateAvant, Date dateApres ) throws ParseException {
         String dat = "";
         ArrayList<Object> activitesAvecDateNonValide = new ArrayList<>();
         JSONArray jsonArray = ( JSONArray ) jsonObj.get( "activites" );
@@ -283,14 +356,13 @@ public class AnalyseurJson {
      * Méthode qui retourne un message d'erreur s'il manque des heures pour valider une activité.
      * @param heureCycleMin : le nombre d'heure minimum pour compléter un cycle
      * @param heuresDeChaqueCycle : le nombre d'heure totale accumuler
-     * @param cycle : le cycle du formation
      * @return msgErreur heuresDeChaqueCycle est inferieur à heureCycleMin.
      * @throws ParseException
      */
-    public String msgErreurHeuresManquantes ( int heureCycleMin, int heuresDeChaqueCycle, String cycle ) throws ParseException,ProjetException {
+    public String msgErreurHeuresManquantes ( int heureCycleMin, int heuresDeChaqueCycle ) throws ParseException,ProjetException {
         String msgErreur = null;
-        if ( heuresManquantes( heureCycleMin, heuresDeChaqueCycle, cycle ) != 0 ) {
-            msgErreur = "Il manque " + heuresManquantes( heureCycleMin, heuresDeChaqueCycle, cycle ) +
+        if ( heuresManquantes( heureCycleMin, heuresDeChaqueCycle) != 0 ) {
+            msgErreur = "Il manque " + heuresManquantes( heureCycleMin, heuresDeChaqueCycle) +
                     " heures de formation pour compléter le cycle.";
         }
         return msgErreur;
@@ -350,9 +422,9 @@ public class AnalyseurJson {
             if( !msgErreurHeureInvalide().isEmpty()) {
                 jsonObjet.addAll(msgErreurHeureInvalide());
             }
-            if (msgErreurHeuresTransferees() != null) {
+            /*if (msgErreurHeuresTransferees() != null) {
                 jsonObjet.add(msgErreurHeuresTransferees());
-            }
+            }*/
             if (!msgErreurActivitesNonReconnues(CATEGORIES).isEmpty()) {
                 jsonObjet.addAll(msgErreurActivitesNonReconnues(CATEGORIES));
             }
@@ -398,54 +470,6 @@ public class AnalyseurJson {
     }
     //------------------------------------------------------------les non principaux -----------------------//
 
-    private final int HEURE_TRANSF_MAX = 7 ;
-    private final int HEURE_PRESENTA_PROJ_RECH_MAX = 23 ;
-    private final int HEURE_GRP_DISC_REDA_PROF_MAX = 17 ;
-    private final int HEURE_CYCLE_MIN = 40 ;
-
-    public String getFichierEntrer() {
-        return fichierEntrer;
-    }
-
-    public JSONObject getJsonObj() {
-        return jsonObj;
-    }
-    public void stockerDateSommeSupA10() throws ParseException{
-        int j = 1 ;
-        int i = 0 ;
-        int somme = 0 ;
-        while ( i < listeDateEtHeure.size() ) {
-            String date = ( String ) listeDateEtHeure.get( i ).getDate() ;
-            int heure   = ( int ) listeDateEtHeure.get( i ).getHeure() ;
-            while ( j < listeDateEtHeure.size() ) {
-                String date2 = ( String ) listeDateEtHeure.get( j ).getDate() ;
-                int heure2   = ( int ) listeDateEtHeure.get( j ).getHeure() ;
-                if (date.equals(date2)) {
-                    somme = somme + heure + heure2;
-                    if (somme >= 10)
-                        listeDateSupA10.add(stockerDateEtHeure(date, heure));
-                }
-                j++ ;
-            }
-            i++ ;
-            j = 0;
-        }
-    }
-    public DateEtHeurs <String, Integer> stockerDateEtHeure (String date, int heure) {
-        return new DateEtHeurs<>(date,heure);
-    }
-
-    public ArrayList<DateEtHeurs> stockerDateEtHeur () throws ParseException{
-        JSONArray jsonArray = ( JSONArray ) jsonObj.get( "activites" );
-        for ( Object arrayObj : jsonArray ) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            Object heures = activites.get( "heures" );
-            String date = ( String ) activites.get( "date" );
-            if ( estEntierPositif( heures ) && validerDate( date, DATE_AVANT, DATE_APRES ) )
-                listeDateEtHeure.add( stockerDateEtHeure ( date, ( int ) heures ) );
-        }
-        return listeDateEtHeure;
-    }
     private final ArrayList<String> CATEGORIES_PRINCIPALES = new ArrayList<>(List.of("cours","atelier",
             "séminaire", "colloque", "conférence", "lecture dirigée"));
     private final ArrayList<String> CATEGORIES_23H = new ArrayList<>(List.of("présentation", "projet de recherche"));
@@ -463,7 +487,7 @@ public class AnalyseurJson {
      */
     public int calculerHeuresCycle() throws ParseException ,ProjetException{
         int heuresCycle = 0 ;
-        heuresCycle = calculerHeuresActivitesSecondaires() + calculerHeuresPrincipales();
+       // heuresCycle = calculerHeuresActivitesSecondaires() + calculerHeuresPrincipales();
 
         return heuresCycle ;
     }
@@ -474,7 +498,7 @@ public class AnalyseurJson {
      *      ajoutant le nombre d'heures transférées du cycle précédent.
      * @throws ParseException
      */
-    public int calculerHeuresPrincipales () throws ParseException{
+    /*public int calculerHeuresPrincipales () throws ParseException{
         int nbrHeures = 0;
         JSONArray jsonArray = ( JSONArray ) jsonObj.get( "activites" );
         for ( Object arrayObj : jsonArray ) {
@@ -490,37 +514,14 @@ public class AnalyseurJson {
         }
         nbrHeures = nbrHeures + validerHeuresTransfere();
         return nbrHeures;
-    }
-    /**
-     * cette méthode permet de calculer les heures des activitées dans les
-     * listes CATEGORIES_23H et CATEGORIES_17H.
-     * @return nbrHeure le nombre d'heures des activités dans les listes
-     *      CATEGORIES_23H et CATEGORIES_17H.
-     * @throws ParseException
-     */
-    public int calculerHeuresActivitesSecondaires() throws ParseException{
-        int nbrHeure = 0 ;
-        JSONArray jsonArray = ( JSONArray ) jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            Object heures =  activites.get("heures");
-            if (estEntierPositif( heures ) && validerDate( ( String ) activites.get( "date" ), DATE_AVANT, DATE_APRES ) ) {
-                String categoValide = ( String ) activites.get( "categorie" );
-                if (verifierCategoriesExiste( CATEGORIES_23H, categoValide ) ) {
-                    nbrHeure = nbrHeure + validerHeureMax((int)heures, HEURE_PRESENTA_PROJ_RECH_MAX);
-                } else if (verifierCategoriesExiste(CATEGORIES_17H, categoValide)) {
-                    nbrHeure = nbrHeure + validerHeureMax((int)heures, HEURE_GRP_DISC_REDA_PROF_MAX);
-                }
-            }
-        }
-        return nbrHeure ;
-    }
+    }*/
+
     /**
      * Méthode qui retourne un message d'erreur si le nombre d'heures
      * transférées ne sont pas entre 0 et 7 heures.
      * @return msgErreur si le nombre d'heures transférées n'est pas valide.
      */
-    public String msgErreurHeuresTransferees () {
+    /*public String msgErreurHeuresTransferees () {
         String msgErreur = null;
         int nombreHeuresTrans = (int) jsonObj.get("heures_transferees_du_cycle_precedent");
         if (nombreHeuresTrans < 0) {
@@ -530,11 +531,11 @@ public class AnalyseurJson {
         }
         return msgErreur;
     }
-    /**
+    *//**
      * cette methode verifie si les heures transferees sont valide
      * et return une heure valide
      * @return nombreHeureTransf
-     */
+     *//*
     public int validerHeuresTransfere(){
         int nombreHeureTransf = ( int ) jsonObj.get( "heures_transferees_du_cycle_precedent" ) ;
         if( nombreHeureTransf < 0 ){
@@ -544,9 +545,7 @@ public class AnalyseurJson {
         }
         return nombreHeureTransf ;
     }
-    ArrayList<DateEtHeurs> listeDateEtHeure = new ArrayList<>();
-    ArrayList<DateEtHeurs> listeDateSupA10 = new ArrayList<>();
-
+*/
 
 
 }
