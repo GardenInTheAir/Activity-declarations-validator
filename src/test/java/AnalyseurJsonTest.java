@@ -12,18 +12,18 @@ class AnalyseurJsonTest {
     public static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
     AnalyseurJson fichier;
 
-       @BeforeEach
-       void setUp () throws ProjetException, ParseException, IOException {
+    @BeforeEach
+    void setUp () throws ProjetException, ParseException, IOException {
 
-           fichier = new AnalyseurJson("src/main/resources/declaration.json");
-           fichier.recupererJson();
+        fichier = new AnalyseurJson("src/main/resources/declaration.json");
+        fichier.recupererJson();
 
-       }
+    }
 
-       @AfterEach
-       void tearDown (){
-           fichier = null;
-       }
+    @AfterEach
+    void tearDown (){
+        fichier = null;
+    }
 
     AnalyseurJsonTest() {
     }
@@ -106,19 +106,19 @@ class AnalyseurJsonTest {
 
         Assertions.assertEquals(str, fichier.recupererOrdre());
     }
-   @Test
+    @Test
     void testerValiderChampHeuresTrans () {
 
-       Assertions.assertFalse(fichier.validerChampHeuresTrans());
-   }
-   @Test
+        Assertions.assertFalse(fichier.validerChampHeuresTrans());
+    }
+    @Test
     void testerValiderTouteHeuresActivites ()  {
 
-       Assertions.assertTrue(fichier.validerTouteHeuresActivites());
-   }
-   @Test
+        Assertions.assertTrue(fichier.validerTouteHeuresActivites());
+    }
+    /*@Test
     void testerStatusCompletPsycho () {
 
         Assertions.assertFalse(fichier.statusCompletPsycho());
-   }
+    }*/
 }

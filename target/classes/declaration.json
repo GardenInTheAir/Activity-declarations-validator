@@ -1,126 +1,35 @@
 {
-  "ordre": "Psychologues",
+  "ordre" : "psychologues",
   "numero_de_permis": "A0001",
   "cycle": "2021-2023",
-  "heures_transferees_du_cycle_precedent": 2,
   "activites": [
     {
-      "description": "Cours sur la déontologie1",
-      "categorie": "cours",
-      "heures": 1,
-      "date": "2021-06-01"
-    },
-    {
-      "description": "Cours sur la déontologie2",
-      "categorie": "cours",
-      "heures": 1,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie3",
-      "categorie": "cours",
-      "heures": 16,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Presentation1",
-      "categorie": "conference",
-      "heures": 4,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Presentation2",
-      "categorie": "lecture dirigee",
-      "heures": 4,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Presentation3",
-      "categorie": "lecture dirigee",
-      "heures": 6,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "lecture dirigee",
-      "heures": 6,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "conference",
-      "heures": 4,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Cours sur la déontologie",
-      "categorie": "seminaire",
-      "heures": 3,
+      "description": "danse sur la déontologie",
+      "categorie": "danse",
+      "heures": 14,
       "date": "2022-03-20"
     },
     {
       "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "seminaire",
+      "categorie": "cours",
       "heures": 10,
       "date": "2022-03-20"
     },
     {
       "description": "Rédaction pour le magazine Architecture moderne",
-      "categorie": "projet de recherche",
-      "heures": 6,
-      "date": "2022-03-20"
-    },
-    {
-      "description": "Rédaction pour le magazine Architecture moderne1",
       "categorie": "redaction professionnelle",
       "heures": 6,
-      "date": "2019-06-01"
-    },
-    {
-      "description": "Rédaction pour le magazine Architecture moderne1",
-      "categorie": "redaction professionnelle",
-      "heures": 6,
-      "date": "2019-06-01"
-    },
-    {
-      "description": "Rédaction pour le magazine Architecture moderne2",
-      "categorie": "redaction professionnelle",
-      "heures": 6,
-      "date": "2022-06-01"
-    },
-    {
-      "description": "Rédaction pour le magazine Architecture moderne2",
-      "categorie": "redaction professionnelle",
-      "heures": 6,
-      "date": "2022-06-01"
+      "date": "2021-02-29"
     },
     {
       "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
       "categorie": "groupe de discussion",
       "heures": 6,
-      "date": "2022-02-29"
-    },
-    {
-      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "groupe de discussion",
-      "heures": -1,
-      "date": "2022-04-01"
-    },
-    {
-      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "groupe de discussion",
-      "heures": 0,
-      "date": "2022-04-01"
+      "date": "2022-11-31"
     },
     {
       "description": "Visite d'établissements architecturaux",
       "categorie": "voyage",
-      "heures": 2,
-      "date": "2022-02-02"
-    },
-    {
-      "description": "Visite d'établissements architecturaux",
-      "categorie": "music",
       "heures": 2,
       "date": "2022-02-02"
     }
