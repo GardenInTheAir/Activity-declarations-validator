@@ -5,10 +5,11 @@
  * @date : 9 octobre 2022
  */
 public class AnnalyseursArgs {
-    public static boolean estValide(String[] args) {
+    public static boolean estValide(String[] args) throws ProjetException {
         boolean argumentValide = true ;
         if (args.length != 2) {
             argumentValide = false;
+            throw new ProjetException("Erreur verifier si le nombre des argument est exactement 2....");
         }
         return argumentValide;
     }

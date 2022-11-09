@@ -1,19 +1,19 @@
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.*;
 
 import java.io.IOException;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class AnalyseurJsonTest {
     public static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
     AnalyseurJson fichier;
 
        @BeforeEach
-       void setUp () throws ProjetException, ParseException, IOException {
+       void setUp() throws ParseException, IOException {
 
            fichier = new AnalyseurJson("src/main/resources/declaration.json");
            fichier.recupererJson();
@@ -21,27 +21,35 @@ class AnalyseurJsonTest {
        }
 
        @AfterEach
-       void tearDown (){
+       void tearDown(){
            fichier = null;
        }
 
     AnalyseurJsonTest() {
+    }
+    @Test
+    void recupererJson () throws IOException {
+            assertThrows(IOException.class, () -> {
+                fichier.recupererJson();
+            });
+
+        fichier.recupererJson();
     }
 
     @Test
     void testerDateValide () throws ParseException {
         Date DATE_AVANT = dateFormat.parse( "2019-05-31" );
         Date DATE_APRES = dateFormat.parse( "2022-06-02" );
-        Assertions.assertTrue(AnalyseurJson.validerDate("2022-06-01", DATE_AVANT, DATE_APRES ));
+        Assertions.assertTrue(fichier.validerDate("2022-06-01", DATE_AVANT, DATE_APRES ));
     }
     @Test
-    void testerVerifierDate ( ) {
+    void testerVerifierDate () {
         Assertions.assertFalse(AnalyseurJson.verifierDate ("2020-13-30"));
     }
     @Test
     void testerValiderCycle() {
 
-        Assertions.assertFalse(fichier.validerCycle("2021-2022"));
+        Assertions.assertFalse(fichier.validerCycle("2019-2022"));
     }
     @Test
     void testerVerifierCategoriesExiste () {
@@ -66,7 +74,7 @@ class AnalyseurJsonTest {
     }
     @Test
     void testerValiderHeureMinAtteinte () {
-        int nbrMin = 1000;
+        int nbrMin = 999;
         int nbr = 1000;
         Assertions.assertTrue( AnalyseurJson.validerHeureMinAtteinte(nbr, nbrMin));
     }
@@ -92,8 +100,7 @@ class AnalyseurJsonTest {
         System.out.println(fichier.recupererActiviteNonReconnues());
     }
     @Test
-    void testerHeuresManquantes() throws ProjetException, ParseException {
-
+    void testerHeuresManquantes() {
         int heureCycleMin = 42;
         int heuresDeChaqueCycle = 40;
 
@@ -101,15 +108,15 @@ class AnalyseurJsonTest {
     }
     @Test
     void testerRecupererOrdre() {
-
-        String str = "Psychologues";
-
-        Assertions.assertEquals(str, fichier.recupererOrdre());
+        String str2 = "geologues";
+        String str1 = "Psychologues";
+        String str3 = "architectes";
+        Assertions.assertTrue( fichier.recupererOrdre().equalsIgnoreCase(str3));
     }
    @Test
     void testerValiderChampHeuresTrans () {
 
-       Assertions.assertFalse(fichier.validerChampHeuresTrans());
+       Assertions.assertTrue(fichier.validerChampHeuresTrans());
    }
    @Test
     void testerValiderTouteHeuresActivites ()  {
@@ -117,8 +124,32 @@ class AnalyseurJsonTest {
        Assertions.assertTrue(fichier.validerTouteHeuresActivites());
    }
    @Test
-    void testerStatusCompletPsycho () {
-
-        Assertions.assertFalse(fichier.statusCompletPsycho());
+    void validerFormatEtExigencePsychoGeo() {
+       Assertions.assertTrue(fichier.validerFormatEtExigencePsychoGeo());
    }
+   @Test
+
+    void msgErreurDescriptionInvalide() {
+       System.out.println(fichier.msgErreurDescriptionInvalide());
+       System.out.println(fichier.msgErreurDescriptionInvalide().size());
+   }
+   @Test
+    void msgErreurHeuresManquantes() {
+       System.out.println(fichier.msgErreurHeuresManquantes ( 55, 56 ));
+   }
+
+   @Test
+    void extraireDate () throws ParseException {
+       System.out.println(fichier.extraireDate (fichier.DATE_AVANT, fichier.DATE_APRES));
+   }
+   @Test
+    void msgErreurActivitesNonReconnues() {
+       System.out.println(fichier.msgErreurActivitesNonReconnues(fichier.CATEGORIES));
+
+   }
+    @Test
+    void msgErreurHeureInvalide() {
+        System.out.println(fichier.msgErreurHeureInvalide());
+
+    }
 }
