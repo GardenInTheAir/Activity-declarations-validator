@@ -4,7 +4,7 @@
 
 >>Cchaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
 
- git clone ssh://user@host/path/to/repo.git
+ git clone https://gitlab.info.uqam.ca/abdou.nour/inf2050-a22-projet-equipe12.git
 
 ## étape 2:
 
