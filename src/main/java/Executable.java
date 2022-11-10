@@ -1,5 +1,4 @@
-
-import org.json.JSONException;
+import net.sf.json.JSONException;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -12,29 +11,47 @@ public class Executable {
     //private final Date DATE_AVANT = dateFormat.parse("2021-04-31");
     //private final Date DATE_APRES = dateFormat.parse("2023-04-02");
 
-    public Executable() throws ParseException {
-    }
-
-    public static void main(String[] args) throws ProjetException, ParseException {
+    public static void main(String[] args) throws  ParseException {
 
         if (AnnalyseursArgs.estValide(args)) {
-            AnalyseurJson fichier = new AnalyseurJson("src/main/resources/declaration.json");
-            Geologues geo = new Geologues();
+
+            AnalyseurJson fichier = new AnalyseurJson(args[0]);
+            Architecte fichierArch = new Architecte();
+            // psychologue psycho = new psychologue();
+            // Geologues geo = new Geologues();
             try {
+
                 fichier.recupererJson();
-                System.out.println( geo.calculerHeuresProjetDeRech());
-                System.out.println( geo.calculerHeuresCours());
-                System.out.println( geo.calculerHeuresGroupeDeDiscussion());
-                System.out.println(geo.msgErreurCategoCours());
+
+
+                System.out.println("permis : " + fichier.validerNumero_De_Permis());
+
+                System.out.println("cycle valide : " + fichier.validerCycle(Architecte.LISTE_CYCLE.get(1)));
+                System.out.println("cycle est complet : "+fichierArch.statusCompletArch());
+                String ordre = fichier.recupererOrdre();
+                System.out.println("message de cycle invalide : "+ fichierArch.msgErreurCycleArchInvalide());
+                System.out.println( "la validation de la format de fichier :" + fichierArch.validerFormatEtExigenceArch ());
+                // if (ordre.equalsIgnoreCase("psychologues")) {
+                //psycho.sauvegarder(psycho.creerFichierDeSortie(), args[1]);
+                //} else if (ordre.equalsIgnoreCase("Geologues")) {
+                //geo.sauvegarder(geo.creerFichierDeSortie(), args[1]);
+                if (ordre.equalsIgnoreCase("architectes")) {
+
+                    fichier.sauvegarder(fichierArch.creationDeFichierDeSortieArch(), args[1]);
+
+                }
             } catch (FileNotFoundException e) {
-                throw new ProjetException("Erreur : chemin invalide ou fichier JSON mal formé....!");
+                System.err.print("Erreur : chemin invalide ou fichier JSON mal formé....!");
+                System.exit(-1);
             } catch (IOException e) {
-                throw new ProjetException("Erreur d'entrée sortie....");
-            } /*catch (ParseException e) {
-                throw new ProjetException("Erreur d'analyse du fichier...");
-                /*} *//*catch (JSONException e) {
-                throw new ProjetException("Erreur : fichier Json invalide...");*//*
-            }*/
+                System.err.print("Erreur d'entrée sortie....");
+                System.exit(-1);
+            } catch (ParseException e) {
+                System.err.print("Erreur d'analyse du fichier...");
+                System.exit(-1);
+            } catch (JSONException e) {
+                System.err.print("Erreur : fichier Json invalide...");
+                System.exit(-1);
             }
         }
     }
