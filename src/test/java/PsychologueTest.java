@@ -6,14 +6,16 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.text.ParseException;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 class PsychologueTest {
 
-    psychologue psycho;
+    Psychologue psycho;
     AnalyseurJson fichier;
 
     @BeforeEach
-    void setUp() throws ParseException, ProjetException, IOException {
-        psycho = new psychologue();
+    void setUp() throws ParseException, IOException {
+        psycho = new Psychologue();
         fichier = new AnalyseurJson("src/main/resources/declaration.json");
         fichier.recupererJson();
     }
@@ -26,7 +28,7 @@ class PsychologueTest {
 
     @Test
     void CalculerHeuresCours() throws ParseException {
-        Assertions.assertEquals(10, psycho.calculerHeuresCours());
+        Assertions.assertEquals(22, psycho.calculerHeuresCours());
     }
 
     @Test
@@ -44,10 +46,6 @@ class PsychologueTest {
         Assertions.assertEquals(10,psycho.calculerTotalHeuresCycle());
     }
 
-    @Test
-    void verifierHeuresSupA10() {
-        Assertions.assertFalse(psycho.verifierHeuresSupA10());
-    }
 
     @Test
     void verifierMinHeuresCours() throws ParseException {
@@ -70,38 +68,52 @@ class PsychologueTest {
     }
 
     @Test
-    void msgErreurMax10hParJour() {
-    }
-
-    @Test
     void msgErreurMinHeuresCours() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurMinHeuresCours();
+        });
     }
 
     @Test
     void msgErreurMinHeuresCategories17h() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurMinHeuresCategories17h();
+        });
     }
 
     @Test
     void msgErreurMinHeuresCycle() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurMinHeuresCycle();
+        });
     }
 
     @Test
     void msgErreurVerifications() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurVerifications();
+        });
     }
 
     @Test
     void msgErreurDateEtActivitesNonReconnues() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurDateEtActivitesNonReconnues();
+        });
     }
 
     @Test
     void msgErreurGlobal() {
+        assertThrows(ParseException.class, () -> {
+            psycho.msgErreurGlobal();
+        });
     }
 
     @Test
     void creerFichierDeSortie() {
+        assertThrows(ParseException.class, () -> {
+            psycho.creerFichierDeSortie();
+        });
     }
 
-    @Test
-    void sauvegarder() {
-    }
 }

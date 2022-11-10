@@ -9,6 +9,8 @@ public class AnnalyseursArgs {
         boolean argumentValide = true ;
         if (args.length != 2) {
             argumentValide = false;
+            System.err.print("Erreur : Verifier si le nombre des arguments est exactement 2 ...");
+            System.exit(-1);
         }
         return argumentValide;
     }

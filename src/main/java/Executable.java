@@ -4,27 +4,40 @@ import java.text.ParseException;
 
 public class Executable {
 
-    public static void main (String [] args) throws  ProjetException, ParseException {
+    public static void main (String [] args) throws ParseException {
 
         if (AnnalyseursArgs.estValide(args)) {
             AnalyseurJson fichier = new AnalyseurJson(args[0]);
-            psychologue psycho = new psychologue();
+            Psychologue psycho = new Psychologue();
+            Geologues geo = new Geologues();
+            Architecte archi = new Architecte();
             try {
                 fichier.recupererJson();
                 String ordre = fichier.recupererOrdre();
-                if (ordre.equals("psychologues")) {
-                    psycho.sauvegarder(psycho.creerFichierDeSortie(),args[1]);
+                String cycleArchi = archi.recupererCycle();
+                if (ordre.equalsIgnoreCase("psychologues")) {
+                    fichier.sauvegarder(psycho.creerFichierDeSortie(),args[1]);
+                } else if (ordre.equalsIgnoreCase("Géologues")) {
+                    fichier.sauvegarder(geo.creerFichierDeSortie(),args[1]);
+                } else if (ordre.equalsIgnoreCase("architectes")) {
+                    if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(0))) {
+                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    } else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(1))) {
+                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    } else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(2))) {
+                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    }
                 }
             } catch (FileNotFoundException e) {
-                System.err.print("Erreur : chemin invalide ou fichier JSON mal formé....!");
-                throw new ProjetException("Erreur : chemin invalide ou fichier JSON mal formé....!");
+                System.err.print("Erreur : chemin invalide ou fichier JSON mal formé ...!");
+                System.exit(-1);
             } catch (IOException e) {
-                throw new ProjetException("Erreur d'entrée sortie....");
-            } /*catch (ParseException e) {
-                throw new ProjetException("Erreur d'analyse du fichier...");
-            } /*catch (JSONException e) {
-                throw new ProjetException("Erreur : fichier Json invalide...");
-            }*/
+                System.err.print("Erreur d'entrée/sortie ...!");
+                System.exit(-1);
+            } catch (ParseException e) {
+                System.err.print("Erreur d'analyse du fichier ...!");
+                System.exit(-1);
+            }
         }
     }
 }
