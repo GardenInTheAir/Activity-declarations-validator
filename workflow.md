@@ -46,3 +46,7 @@ main on utilisant les commandes
            
            vers la branche main
 
+## étape 6:  création d'un merge request pour demander 
+
+## étape 9:  Révision du code et le merge dans la branche master
+
