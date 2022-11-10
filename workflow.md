@@ -4,25 +4,31 @@
 
 >>Cchaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
 
- git clone https://gitlab.info.uqam.ca/abdou.nour/inf2050-a22-projet-equipe12.git
+ 
+    git clone https://gitlab.info.uqam.ca/abdou.nour/inf2050-a22-projet-equipe12.git
+
 
 ## étape 2:
 
- >> Chaque membre a crée une branche par la commande : git checkout -b $feature_name qui nous
+ >> Chaque membre a crée une branche par la commande : git checkout -b $branch_name qui nous
 
   a permis à la fois de crée une branche et déplacer le HEAD vers celle-ci
 
- >> Dans notre cas on a crée 3 branches "git checkout -b Fati" , git checkout -b Hass 
+ >> Dans notre cas on a crée 3 branches 
+
+    "git checkout -b Fati" 
+    
+     git checkout -b Hass 
  
-     et git  checkout -b nour
+     git  checkout -b nour
 
 ## étape 3:
 
 >> On a apporter nos changements de code on faisant des commites et comme le HEAD ce situe 
 
-dans les nouvelles branches crée les changements ou bien les commites aurons lieu dans les 
+dans les nouvelles branches créer les changements ou bien les commites aurons lieu dans les 
 
-nouvelles branches:
+nouvelles branches on a utilisé donc:
 
             git add <file> ou (.)
 
@@ -38,13 +44,13 @@ changements déjà fait sur GitLab
 
 >> dés qu'on est assuré du fonctionnement de notre code on effectue le dépôt dans la branche 
 
-main on utilisant les commandes
+main/master on utilisant les commandes:
 
-           "git checkout main" pour déplacer le HEAD dans le main 
+           "git checkout main"     pour déplacer le HEAD dans le main 
 
-           "git merge <nom_branch>" pour copier les modification faite dans la branche crée 
+           "git merge <nom_branch>"   pour copier les modifications de la branche créer 
            
-           vers la branche main
+           vers la branche main/master
 
 ## étape 6:  création d'un merge request pour demander 
 
