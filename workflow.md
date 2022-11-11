@@ -2,37 +2,60 @@
 
 ##  étape 1: 
 
->>Cchaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
+>>Chaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
 
- git clone ssh://user@host/path/to/repo.git
+                git clone ssh://user@host/path/to/repo.git
 
 ## étape 2:
 
- >> Chaque membre a crée une branche par la commande : git checkout -b $feature_name qui nous
+ >> Chaque membre a crée une branche par la commande : 
+  
+                git checkout -b $feature_name 
 
-  a permis à la fois de crée une branche et déplacer le HEAD vers celle-ci
+>> Cette commande nous a permis à la fois de crée une branche et déplacer le HEAD vers celle-ci
 
- >> Dans notre cas on a crée 3 branches "git checkout -b Fati" , git checkout -b Hass 
+>> Dans notre cas on a crée 3 branches 
+
+           git checkout -b Fati 
+
+	   git checkout -b Hassi 
  
-     et git  checkout -b nour
+           git  checkout -b nour
 
 ## étape 3:
 
 >> On a apporter nos changements de code on faisant des commites et comme le HEAD ce situe 
 
-dans les nouvelles branches crée les changements ou bien les commites aurons lieu dans les 
+dans les nouvelles branches créer les changements ou bien les commites aurons lieu dans les 
 
-nouvelles branches:
+nouvelles branches les commandes utilisés sont:
 
             git add <file> ou (.)
 
-            git commit -am "My feature is ready"
+            git commit -am "My feature is ready" 
+
+
         
 ## étape 4:
 
->> par la commande " git push origin $nom_branche " on pousse nos branches avec tout 
+>> On pousse nos branches avec tout changements déjà fait sur GitLab commande utilisé :
 
-changements déjà fait sur GitLab 
+             
+	     git push origin $nom_branche  
+
+
+>> Et a chaque fois quand on veux faire un changement on clone, on deplace le HEAD vers
+
+la branch volue et on pousse nos changements commandes utilisée:
+
+                  git checkout  <nom_branche>
+
+		  git add <nom_fichier> ou (.)
+
+		  git commit -m "message_significatif"
+
+		  git push origin <nom_branch>
+
 
 ## étape 5: 
 
@@ -40,13 +63,17 @@ changements déjà fait sur GitLab
 
 main on utilisant les commandes
 
-           "git checkout main" pour déplacer le HEAD dans le main 
+           git checkout master        pour déplacer le HEAD dans le main 
 
-           "git merge <nom_branch>" pour copier les modification faite dans la branche crée 
+           git merge <nom_branch>     pour copier les modification faite dans la branche crée 
            
-           vers la branche main
+                                      vers la branche master
 
-## étape 6:  création d'un merge request pour demander 
+## étape 6:  
+
+>> création du merge request pour que l'équipe voit le changement que chaque memdre veut le merger dans la branch master
+
 
 ## étape 9:  Révision du code et le merge dans la branche master
 
+>> l'équipe révise et décide de merger ou bien modifier ou bien refuser le merge si les exigences demander par l'auteur du sprint non pas respecter
