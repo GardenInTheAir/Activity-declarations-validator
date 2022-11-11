@@ -33,15 +33,28 @@ public class Architecte {
 
 
     public String recupererCycle () {
-        String cycle = (String) AnalyseurJson.jsonObj.get("cycle");
-        for (String cycleListe : LISTE_CYCLE) {
-            if (cycleListe.equals(cycle)) {
-                cycle = cycleListe;
+        String cycle = "null";
+        if (AnalyseurJson.validerCycleExistent()) {
+            cycle = (String) AnalyseurJson.jsonObj.get("cycle");
+            for (String cycleListe : LISTE_CYCLE) {
+                if (cycleListe.equals(cycle)) {
+                    cycle = cycleListe;
+                }
             }
         }
         return cycle;
     }
 
+    public static boolean validerFormatEtExigence () {
+        boolean formatValide = false;
+        if (AnalyseurJson.validerChampHeuresTrans())
+            if (AnalyseurJson.validerDescriptionActivites() && AnalyseurJson.validerNumero_De_Permis()
+                    && AnalyseurJson.validerTouteHeuresActivites() && AnalyseurJson.validerOrdre()
+                    && AnalyseurJson.validerActiviteExistent() && AnalyseurJson.validerCycleExistent()
+                    && AnalyseurJson.validerNumDePermisExist() )
+                formatValide = true;
+        return formatValide;
+    }
 
 
     /**
@@ -49,20 +62,23 @@ public class Architecte {
      * @return estComplet
      * @throws ParseException
      */
-    public  boolean statusCompletArch (String cycle) throws ParseException {
+    public  boolean statusCompletArch () throws ParseException {
         boolean estComplet = false;
-        if( cycle.equals(LISTE_CYCLE.get(2))){
-            estComplet = AnalyseurJson.statusComplet
-                    (cycle,HEURE_CYCLE_MIN_ARCH,AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES));
-        }else if( cycle.equals(LISTE_CYCLE.get(0))) {
-            if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE) >= HEURE_CYCLE_MIN_ARCH &&
-                    AnalyseurJson.validerCycle(LISTE_CYCLE.get(0))) {
-                estComplet = true;
-            }
-        }else if( cycle.equals(LISTE_CYCLE.get(1))) {
-            if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX) >= HEURE_CYCLE_MIN_ARCH &&
-                    AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))) {
-                estComplet = true;
+        String cycle = recupererCycle();
+        if (validerFormatEtExigence()) {
+            if (cycle.equals(LISTE_CYCLE.get(2))) {
+                estComplet = AnalyseurJson.statusComplet
+                        (cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES));
+            } else if (cycle.equals(LISTE_CYCLE.get(0))) {
+                if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE) >= HEURE_CYCLE_MIN_ARCH &&
+                        AnalyseurJson.validerCycle(LISTE_CYCLE.get(0))) {
+                    estComplet = true;
+                }
+            } else if (cycle.equals(LISTE_CYCLE.get(1))) {
+                if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX) >= HEURE_CYCLE_MIN_ARCH &&
+                        AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))) {
+                    estComplet = true;
+                }
             }
         }
         return estComplet;
@@ -70,16 +86,23 @@ public class Architecte {
 
     /**
      *
-     * @param cycle
      * @return
      */
-    public  String msgErreurCycleArchInvalide(String cycle){
-
+    public  String msgErreurCycleArchInvalide(){
+        String cycle = recupererCycle();
         String message = " ";
-        if (!AnalyseurJson.validerCycle( cycle))
+        if (!AnalyseurJson.validerCycle(cycle))
             message ="Cycle non valide.";
         return message;
     }
+
+
+    public void msgErreurHeureSup10(Date dateAvant,Date dateApres) throws ParseException {
+        if (AnalyseurJson.verifierHeuresSupA10()){
+            AnalyseurJson.msgErreurMax10hParJour(jsonObjet,dateAvant,dateApres);
+        }
+    }
+
 
     /**
      *
@@ -89,27 +112,24 @@ public class Architecte {
      */
     public  ArrayList<Object> msgErreurs (String cycle) throws  ParseException {
         ArrayList<Object> jsonObjet = new ArrayList<>();
-
-        if( cycle.equals(LISTE_CYCLE.get(0))) {
-            if (!AnalyseurJson.validerCycle(LISTE_CYCLE.get(0))) {
-                jsonObjet.add (msgErreurCycleArchInvalide(LISTE_CYCLE.get(0)));
-
+        if (validerFormatEtExigence()) {
+            if (!AnalyseurJson.validerCycle(LISTE_CYCLE.get(0)) || !AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))
+                    || !AnalyseurJson.validerCycle(LISTE_CYCLE.get(2)) ) {
+                jsonObjet.add (msgErreurCycleArchInvalide());
             } else {
-                jsonObjet.addAll(AnalyseurJson.ensembleDeMsgErreurs(LISTE_CYCLE.get(0), DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE));
+                if (cycle.equals(LISTE_CYCLE.get(0))) {
+                    jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(0), DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE));
+                    msgErreurHeureSup10(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE);
+                } else if (cycle.equals(LISTE_CYCLE.get(1))) {
+                    jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(1), DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX));
+                    msgErreurHeureSup10(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
+                } else if (cycle.equals(LISTE_CYCLE.get(2))) {
+                    jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(2), AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES));
+                    msgErreurHeureSup10(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
+                }
             }
-        }else if(cycle.equals(LISTE_CYCLE.get(1))) {
-            if (!AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))) {
-                jsonObjet.add (msgErreurCycleArchInvalide(LISTE_CYCLE.get(1)));
-
-            } else {
-                jsonObjet.addAll(AnalyseurJson.ensembleDeMsgErreurs(LISTE_CYCLE.get(1), DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX));
-            }
-        }else if( cycle.equals(LISTE_CYCLE.get(2))) {
-            if (!AnalyseurJson.validerCycle(LISTE_CYCLE.get(2))) {
-                jsonObjet.add(msgErreurCycleArchInvalide(LISTE_CYCLE.get(2)));;
-            }else{
-                jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(2),AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES));
-            }
+        } else {
+            jsonObjet.add("Le format du fichier et/ou les exigences des champs ne sont pas respectés !");
         }
         return jsonObjet ;
     }
@@ -126,9 +146,17 @@ public class Architecte {
 
         ArrayList<Object> obj = msgErreurs ( cycle);
         JSONObject fichierSortie = new JSONObject();
-        fichierSortie.put("complet",statusCompletArch(cycle));
+        fichierSortie.put("complet",statusCompletArch());
         fichierSortie.put("erreurs",obj);
 
+        return fichierSortie;
+    }
+
+
+    public JSONObject creerFichierSortieCycleInvalide (String cycle) {
+        JSONObject fichierSortie = new JSONObject();
+        fichierSortie.put("complet", "false");
+        fichierSortie.put("erreurs", msgErreurCycleArchInvalide());
         return fichierSortie;
     }
 

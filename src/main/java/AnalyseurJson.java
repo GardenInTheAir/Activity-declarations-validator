@@ -99,9 +99,11 @@ public class AnalyseurJson {
      */
     public static boolean validerCycle(String cycle) {
         boolean cycleValide = true;
-        String estCycle =  jsonObj.getString("cycle");
-        if (!cycle.equals(estCycle)) {
-            cycleValide = false;
+        if (validerCycleExistent() && (!jsonObj.getString("cycle").isEmpty()) && jsonObj.getString("cycle") != null) {
+            String estCycle = jsonObj.getString("cycle");
+            if (!cycle.equals(estCycle)) {
+                cycleValide = false;
+            }
         }
         return cycleValide;
     }
@@ -113,11 +115,14 @@ public class AnalyseurJson {
      *      Sinon retourne le nombre d'heures tel quel.
      */
     public static int validerHeuresTransfere(){
-        int nombreHeureTransf = (int) jsonObj.get("heures_transferees_du_cycle_precedent") ;
-        if( nombreHeureTransf < 0 ){
-            nombreHeureTransf = 0 ;
-        }else if ( nombreHeureTransf > HEURE_TRANSF_MAX){
-            nombreHeureTransf = HEURE_TRANSF_MAX;
+        int nombreHeureTransf = 0;
+        if (validerChampHeuresTrans() && (!jsonObj.getString("cycle").isEmpty()) && jsonObj.getString("cycle") != null) {
+            nombreHeureTransf = (int) jsonObj.get("heures_transferees_du_cycle_precedent");
+            if (nombreHeureTransf < 0) {
+                nombreHeureTransf = 0;
+            } else if (nombreHeureTransf > HEURE_TRANSF_MAX) {
+                nombreHeureTransf = HEURE_TRANSF_MAX;
+            }
         }
         return nombreHeureTransf ;
     }
@@ -203,6 +208,43 @@ public class AnalyseurJson {
     }
 
 
+    public static boolean validerNumDePermisExist () {
+        boolean champExiste = false;
+        Iterator keys = jsonObj.keys();
+        while( keys.hasNext() ) {
+            String currentDynamicKey = ( String )keys.next();
+            if ( currentDynamicKey.equals( "numero_de_permis" )) {
+                champExiste = true;
+            }
+        }
+        return champExiste;
+    }
+
+    public static boolean validerCycleExistent() {
+        boolean champExiste = false;
+        Iterator keys = jsonObj.keys();
+        while( keys.hasNext() ) {
+            String currentDynamicKey = ( String )keys.next();
+            if ( currentDynamicKey.equals( "cycle" )) {
+                champExiste = true;
+            }
+        }
+        return champExiste;
+    }
+
+    public static boolean validerActiviteExistent() {
+        boolean champExiste = false;
+        Iterator keys = jsonObj.keys();
+        while( keys.hasNext() ) {
+            String currentDynamicKey = ( String )keys.next();
+            if ( currentDynamicKey.equals( "activites" )) {
+                champExiste = true;
+            }
+        }
+        return champExiste;
+    }
+
+
     /**
      * cette methode permet de valider si l'heureMin est atteinte ou non.
      * @param heure : heure a tester.
@@ -251,7 +293,7 @@ public class AnalyseurJson {
         boolean formatValide = false;
         if (!validerChampHeuresTrans())
             if (validerDescriptionActivites() && validerNumero_De_Permis() && validerTouteHeuresActivites()
-                    && validerOrdre())
+                    && validerOrdre() && validerActiviteExistent() && validerCycleExistent() && validerNumDePermisExist())
                 formatValide = true;
         return formatValide;
     }
@@ -281,11 +323,14 @@ public class AnalyseurJson {
      */
     public static boolean validerNumero_De_Permis () {
         boolean numDePermisValide = false;
-        String numDePermi =  jsonObj.getString("numero_de_permis");
-        String numero = numDePermi.substring(1);
-        if ( numDePermi.length() == 5 && ( numDePermi.charAt(0) == 'A' || numDePermi.charAt(0) == 'R' ||
-                numDePermi.charAt(0) == 'S' || numDePermi.charAt(0) == 'Z' ) && estChiffres (numero) )
-            numDePermisValide = true;
+        if (validerNumDePermisExist() && (!(jsonObj.getString("numero_de_permis")).isEmpty())
+                && (jsonObj.getString("numero_de_permis") != null)) {
+            String numDePermi = jsonObj.getString("numero_de_permis");
+            String numero = numDePermi.substring(1);
+            if (numDePermi.length() == 5 && (numDePermi.charAt(0) == 'A' || numDePermi.charAt(0) == 'R' ||
+                    numDePermi.charAt(0) == 'S' || numDePermi.charAt(0) == 'Z') && estChiffres(numero))
+                numDePermisValide = true;
+        }
         return numDePermisValide;
     }
 
@@ -457,7 +502,10 @@ public class AnalyseurJson {
      * @return l'ordre en question recupere du fichier d'entre.
      */
     public static String recupererOrdre() {
-        return jsonObj.getString("ordre");
+        if (validerOrdre())
+            return jsonObj.getString("ordre");
+        else
+            return "null";
     }
 
 
@@ -506,11 +554,13 @@ public class AnalyseurJson {
      */
     public static String msgErreurHeuresTransferees() {
         String msgErreur = null;
-        int nombreHeuresTrans = (int) jsonObj.get("heures_transferees_du_cycle_precedent");
-        if (nombreHeuresTrans < 0) {
-            msgErreur = MSG_ERR_HEURE_TRANS_NEGATIF;
-        } else if (nombreHeuresTrans > HEURE_TRANSF_MAX) {
-            msgErreur = MSG_ERR_HEURE_TRANS_SUP_MAX;
+        if (validerChampHeuresTrans()) {
+            int nombreHeuresTrans = (int) jsonObj.get("heures_transferees_du_cycle_precedent");
+            if (nombreHeuresTrans < 0) {
+                msgErreur = MSG_ERR_HEURE_TRANS_NEGATIF;
+            } else if (nombreHeuresTrans > HEURE_TRANSF_MAX) {
+                msgErreur = MSG_ERR_HEURE_TRANS_SUP_MAX;
+            }
         }
         return msgErreur;
     }
@@ -571,13 +621,13 @@ public class AnalyseurJson {
 
     /**
      * Cette methode regroupe tous les messages d'erreurs dans une Arraylist d'Objects.
-     * @param cycle le cycle sujet aux validations.
+     *
+     * @param cycle     le cycle sujet aux validations.
      * @param dateAvant la date du debut du cycle en question.
      * @param dateApres la date de la fin du cycle en question.
-     * @return jsonObjet la liste contenant tous les messages d'erreurs.
      * @throws ParseException leve si le parsing echoue au niveau de la methode extraireDate ou msgErreurActivitesNonReconnues.
      */
-    public static ArrayList<Object> ensembleDeMsgErreurs(String cycle, Date dateAvant, Date dateApres) throws  ParseException {
+    public static void ensembleDeMsgErreurs(String cycle, Date dateAvant, Date dateApres) throws  ParseException {
         if (!extraireDate(dateAvant,dateApres).isEmpty()) {
             jsonObjet.addAll(extraireDate(dateAvant,dateApres));
         }
@@ -593,7 +643,6 @@ public class AnalyseurJson {
         if (msgErreurHeuresManquantes(cycle,Architecte.HEURE_CYCLE_MIN_ARCH,calculerHeuresCycle(dateAvant,dateApres)) != null) {
             jsonObjet.add(msgErreurHeuresManquantes(cycle,Architecte.HEURE_CYCLE_MIN_ARCH,calculerHeuresCycle(dateAvant,dateApres)));
         }
-        return jsonObjet;
     }
 
 
@@ -607,11 +656,17 @@ public class AnalyseurJson {
         if (!validerCycle(cycle)) {
             jsonObjet.add("Cycle non valide.");
         } else {
-            jsonObjet.addAll(ensembleDeMsgErreurs( cycle,dateAvant, dateApres));
+            ensembleDeMsgErreurs( cycle,dateAvant, dateApres);
         }
         return jsonObjet ;
     }
 
+    public JSONObject creerFichierSortieOrdreInvalide () throws ParseException {
+        JSONObject fichierSortie = new JSONObject();
+        fichierSortie.put("complet", "false");
+        fichierSortie.put("erreurs", "Le format du fichier et/ou les exigences des champs ne sont pas respectés !");
+        return fichierSortie;
+    }
 
     /**
      * Methode pour rediriger notre sortie (le status et les erreurs) dans un fichier JSON.

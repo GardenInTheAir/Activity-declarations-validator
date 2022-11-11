@@ -170,8 +170,7 @@ public class Psychologue {
      */
     public void msgErreurMinHeuresCycle () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE)) {
-            msgErreurs.add("Le minimum de 90 heures par cycle n'est pas atteint. " + (MIN_HEURES_CYCLE-calculerTotalHeuresCycle())
-            + " heures vous restent pour que votre cycle soit complet et valide.");
+            msgErreurs.add("Le minimum de 90 heures par cycle n'est pas atteint. ");
         }
     }
 

@@ -1,3 +1,5 @@
+import net.sf.json.JSONException;
+
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.ParseException;
@@ -26,7 +28,13 @@ public class Executable {
                         fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
                     } else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(2))) {
                         fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    } else {
+                        throw new JSONException();
+                        //fichier.sauvegarder(archi.creerFichierSortieCycleInvalide(cycleArchi),args[1]);
                     }
+                } else {
+                    throw new JSONException();
+                    //fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide(),args[1]);
                 }
             } catch (FileNotFoundException e) {
                 System.err.print("Erreur : chemin invalide ou fichier JSON mal formé ...!");
@@ -36,6 +44,9 @@ public class Executable {
                 System.exit(-1);
             } catch (ParseException e) {
                 System.err.print("Erreur d'analyse du fichier ...!");
+                System.exit(-1);
+            } catch (JSONException e) {
+                System.err.print("Erreur : fichier Json invalide ...!");
                 System.exit(-1);
             }
         }
