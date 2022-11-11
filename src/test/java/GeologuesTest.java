@@ -1,3 +1,10 @@
+/**
+ * Cette classe fait la manipulation d'un fichier JSON en suivant les exigences du projet Sprint 2 et quelque exigences du sprint 1
+ * du cours INF2050.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 13 novembre 2022
+ */
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
@@ -18,14 +25,14 @@ class GeologuesTest {
     }
 
     @BeforeEach
-    void setUp () throws ParseException, ProjetException, IOException {
+    void setUp() throws ParseException, IOException {
 
         geo = new Geologues();
         fichier = new AnalyseurJson("src/main/resources/declaration.json");
         fichier.recupererJson();
     }
     @AfterEach
-    void tearDown () {
+    void tearDown() {
         geo = null;
         fichier = null;
 
@@ -75,52 +82,40 @@ class GeologuesTest {
     }
 
     @Test
-    void testerMsgErreurCategoCours() throws ParseException{
-        String str1 = "Le nombre d'heures déclarées dans la categories cours est de " + geo.calculerHeuresCours() +
-                ". Il faut avoir au moins 22 heures dans cette catégorie.";
-        String str2 = null;
-        String str3 = "";
-        System.out.println(geo.msgErreurCategoCours ());
-        Assertions.assertEquals(str3, geo.msgErreurCategoCours ());
+    void testerMsgErreurCategoCours() {
+        assertThrows(ParseException.class, () -> {
+            geo.msgErreurCategoCours();
+        });
     }
 
     @Test
-    void testerMsgErreurCategoProjetDeRech() throws ParseException {
-        String str1 = "Le nombre d'heures déclarées dans la categorie projet de recherche est de " + geo.calculerHeuresCours() +
-                ". Il faut avoir au moins 3 heures dans cette catégorie.";
-        String str2 = null;
-        String str3 = "";
-        System.out.println(geo.msgErreurCategoProjetDeRech());
-        Assertions.assertEquals(str3, geo.msgErreurCategoProjetDeRech());
+    void testerMsgErreurCategoProjetDeRech() {
+        assertThrows(ParseException.class, () -> {
+            geo.msgErreurCategoProjetDeRech();
+        });
     }
 
     @Test
-    void testerMsgErreurCategoGroupeDeDiscussion() throws ParseException {
-        String str1 = "Le nombre d'heures déclarées dans la categories groupe de discussion est de " + geo.calculerHeuresGroupeDeDiscussion() +
-                ". Il faut avoir au moins une heure dans cette categorie.";
-        String str2 = null;
-        String str3 = "";
-        Assertions.assertEquals(str3, geo.msgErreurCategoGroupeDeDiscussion());
-        System.out.println(geo.msgErreurCategoGroupeDeDiscussion());
+    void testerMsgErreurCategoGroupeDeDiscussion()  {
+        assertThrows(ParseException.class, () -> {
+
+            geo.msgErreurCategoGroupeDeDiscussion();
+        });
     }
     @Test
-    void testerMsgErreurMinHeuresCategories17h() throws ParseException {
-        String str1 = "Le nombre d'heures déclarees dans les categories " + geo.CATEGORIES_17H_MIN + " ont un total de "
-                + geo.calculerHeuresListeMin17() + " heures. Il faut avoir au moins 17 heures Dans toutes cettes categories.";
-        String str2 = null;
-        String str3 = "";
-        System.out.println(geo.msgErreurMinHeuresCategories17h ());
-        Assertions.assertEquals(str3, geo.msgErreurMinHeuresCategories17h ());
+    void testerMsgErreurMinHeuresCategories17h()  {
+        assertThrows(ParseException.class, () -> {
+
+            geo.msgErreurMinHeuresCategories17h();
+        });
 
     }
     @Test
-    void msgErreurMinHeuresCycle() throws ParseException, ProjetException {
-        String str1 = "Le minimum de 55 heures par cycle n'est pas atteint. " + AnalyseurJson.heuresManquantes
-                (55, geo.calculerTotalHeuresCycle()) + " heures vous restent pour que votre cycle soit complet et valide.";
-        String str2 = null;
-        String str3 = "";
-        System.out.println(geo.msgErreurMinHeuresCycle());
-        Assertions.assertEquals(str3, geo.msgErreurMinHeuresCycle());
+    void msgErreurMinHeuresCycle() {
+        assertThrows(ParseException.class, () -> {
+
+            geo.msgErreurMinHeuresCycle();
+        });
     }
     @Test
     void verifierMinHeuresCours() throws ParseException {
@@ -148,27 +143,11 @@ class GeologuesTest {
         Assertions.assertTrue(geo.statusCompletGeo());
     }
 
-    @Test
-    void msgErreurs() {
-    }
-
-
-    @Test
-    void verifierHeuresSupA10() {
-        Assertions.assertTrue(geo.verifierHeuresSupA10());
-    }
-
 
 
 
     @Test
-    void msgErreurMax10hParJour() throws ParseException {
-        System.out.println(geo.msgErreurMax10hParJour());
-    }
-
-
-    @Test
-    void msgErreurGlobal() throws ProjetException, ParseException {
+    void msgErreurGlobal() throws ParseException {
         System.out.println(geo.msgErreurGlobal());
         System.out.println(geo.msgErreurGlobal().size());
     }

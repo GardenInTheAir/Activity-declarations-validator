@@ -1,3 +1,10 @@
+/**
+ * Cette classe fait la manipulation d'un fichier JSON en suivant les exigences du projet Sprint 2 et quelque exigences du sprint 1
+ * du cours INF2050.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 13 novembre 2022
+ */
+
 import net.sf.json.JSONException;
 
 import java.io.FileNotFoundException;
@@ -6,39 +13,54 @@ import java.text.ParseException;
 
 public class Executable {
 
-    public static void main (String [] args) throws  ProjetException, ParseException {
+    public static void main (String [] args) throws ParseException {
 
         if (AnnalyseursArgs.estValide(args)) {
             AnalyseurJson fichier = new AnalyseurJson(args[0]);
-            psychologue psycho = new psychologue();
+            Psychologue psycho = new Psychologue();
             Geologues geo = new Geologues();
-            String ordre = fichier.recupererOrdre();
+            Architecte archi = new Architecte();
+
             try {
                 fichier.recupererJson();
+                String ordre = AnalyseurJson.recupererOrdre();
+                String cycleArchi = Architecte.recupererCycle();
 
                 if (ordre.equalsIgnoreCase("psychologues")) {
 
-                    psycho.sauvegarder(psycho.creerFichierDeSortie(), args[1]);
+                    AnalyseurJson.sauvegarder(psycho.creerFichierDeSortie(),args[1]);
                 }
-                else if (ordre.equalsIgnoreCase("Geologues")) {
+                else if (ordre.equalsIgnoreCase("Géologues")) {
 
-                    geo.sauvegarder(geo.creerFichierDeSortie(), args[1]);
+                    AnalyseurJson.sauvegarder(geo.creerFichierDeSortie(),args[1]);
                 }
                 else if (ordre.equalsIgnoreCase("architectes")) {
 
-                    geo.sauvegarder(geo.creerFichierDeSortie(), args[1]);
+                    if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(0))) {
 
+                        AnalyseurJson.sauvegarder(Architecte.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    }
+                    else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(1))) {
+
+                        AnalyseurJson.sauvegarder(Architecte.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    }
+                    else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(2))) {
+
+                        AnalyseurJson.sauvegarder(Architecte.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    }
                 }
             } catch (FileNotFoundException e) {
-                System.err.print("Erreur : chemin invalide ....!");
-            } catch (NullPointerException e) {
-                throw new ProjetException("Erreur : un objet est absent dans le fichier Json...");
+                System.err.print("Erreur : chemin invalide ou fichier JSON mal formé ...!");
+                System.exit(-1);
             } catch (IOException e) {
-                throw new ProjetException("Erreur d'entrée sortie....");
+                System.err.print("Erreur d'entrée/sortie ...!");
+                System.exit(-1);
             } catch (ParseException e) {
-                throw new ProjetException("Erreur inattendu lors d l'analyse du fichier...");
-            } catch (JSONException e) {
-                throw new ProjetException("Erreur : fichier Json invalide...");
+                System.err.print("Erreur d'analyse du fichier ...!");
+                System.exit(-1);
+            } catch (JSONException e){
+                System.err.print("Erreur Manque d'un champ ...!");
+                System.exit(-1);
             }
         }
     }
