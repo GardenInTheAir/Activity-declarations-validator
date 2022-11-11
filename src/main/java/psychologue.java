@@ -1,6 +1,7 @@
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
+import javax.swing.plaf.synth.SynthOptionPaneUI;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -95,7 +96,8 @@ public class Psychologue {
     public int calculerTotalHeuresCycle () throws ParseException {
         return calculerHeuresCours() + calculerHeuresCategoriesMin17h()
                 + AnalyseurJson.validerHeureMax(calculerHeuresConferences(),MAX_HEURES_CONFERENCE)
-                + AnalyseurJson.calculerHeuresActivitesSecondaires(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
+                + AnalyseurJson.calculerHeuresActivitesSecondaires17(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
+                + AnalyseurJson.calculerHeuresActivitesSecondaires23(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
     }
 
     // ---------------------- Methodes de validation ------------------------ //
@@ -128,6 +130,7 @@ public class Psychologue {
         return AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE);
     }
 
+
     /**
      * Cette methode verifie si le cycle est complet.
      * @return true si le cycle est complet, false sinon.
@@ -135,7 +138,8 @@ public class Psychologue {
      */
     public boolean statusCompletPsycho () throws ParseException {
         return AnalyseurJson.validerFormatEtExigencePsychoGeo()
-                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle();
+                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle()
+                && verifierMinHeuresCours() && verifierMinHeuresCategories17h();
     }
 
     // -------------------------- Messages erreurs -------------------------- //
@@ -160,7 +164,7 @@ public class Psychologue {
     public void msgErreurMinHeuresCategories17h () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCategoriesMin17h(),AnalyseurJson.HEURE_GRP_DISC_REDA_PROF_MAX)) {
             msgErreurs.add("Le nombre d'heures déclarees dans les categories " + LISTE_CATEGORIES_MIN_17H + " ont un total de "
-            + calculerHeuresConferences() + " heures. Il faut avoir au moins 17 heures.");
+            + calculerHeuresCategoriesMin17h() + " heures. Il faut avoir au moins 17 heures.");
         }
     }
 
@@ -202,6 +206,12 @@ public class Psychologue {
             msgErreurs.addAll(AnalyseurJson.msgErreurActivitesNonReconnues(AnalyseurJson.CATEGORIES));
         if (AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()) != null)
             msgErreurs.add(AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()));
+        System.out.println("heures cycle total : " + calculerTotalHeuresCycle());
+        System.out.println("heures conferences: " + calculerHeuresConferences());
+        System.out.println("heures cours : " + calculerHeuresCours());
+        System.out.println("heures min 17 : " + calculerHeuresCategoriesMin17h());
+        System.out.println("heures max 23 : " + AnalyseurJson.calculerHeuresActivitesSecondaires23(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO));
+        System.out.println("heures max 17 : " + AnalyseurJson.calculerHeuresActivitesSecondaires17(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO));
     }
 
     /**

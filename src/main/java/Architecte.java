@@ -33,11 +33,11 @@ public class Architecte {
 
 
     public String recupererCycle () {
-        String cycle = "null";
-        if (AnalyseurJson.validerCycleExistent()) {
-            cycle = (String) AnalyseurJson.jsonObj.get("cycle");
+        String cycle = "";
+        if (AnalyseurJson.validerCycleExistent() && AnalyseurJson.jsonObj.get("cycle") != null
+                && (!AnalyseurJson.jsonObj.getString("cycle").isEmpty())) {
             for (String cycleListe : LISTE_CYCLE) {
-                if (cycleListe.equals(cycle)) {
+                if (cycleListe.equals(AnalyseurJson.jsonObj.get("cycle"))) {
                     cycle = cycleListe;
                 }
             }
@@ -68,17 +68,18 @@ public class Architecte {
         if (validerFormatEtExigence()) {
             if (cycle.equals(LISTE_CYCLE.get(2))) {
                 estComplet = AnalyseurJson.statusComplet
-                        (cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES));
+                        (cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES))
+                        && AnalyseurJson.validerHeuresCycleArchi(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
+                System.out.println(AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES));
             } else if (cycle.equals(LISTE_CYCLE.get(0))) {
-                if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE) >= HEURE_CYCLE_MIN_ARCH &&
-                        AnalyseurJson.validerCycle(LISTE_CYCLE.get(0))) {
-                    estComplet = true;
-                }
+                estComplet = AnalyseurJson.statusComplet
+                        (cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE))
+                        && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE);
             } else if (cycle.equals(LISTE_CYCLE.get(1))) {
-                if (AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX) >= HEURE_CYCLE_MIN_ARCH &&
-                        AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))) {
-                    estComplet = true;
-                }
+                estComplet = AnalyseurJson.statusComplet
+                        (cycle,HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX))
+                        && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
+
             }
         }
         return estComplet;
@@ -90,8 +91,8 @@ public class Architecte {
      */
     public  String msgErreurCycleArchInvalide(){
         String cycle = recupererCycle();
-        String message = " ";
-        if (!AnalyseurJson.validerCycle(cycle))
+        String message = "";
+        if (!AnalyseurJson.validerCycle(cycle) && !LISTE_CYCLE.contains(cycle))
             message ="Cycle non valide.";
         return message;
     }
@@ -106,26 +107,23 @@ public class Architecte {
 
     /**
      *
-     * @param cycle
      * @return
      * @throws ParseException
      */
-    public  ArrayList<Object> msgErreurs (String cycle) throws  ParseException {
+    public  ArrayList<Object> msgErreurs () throws  ParseException {
+        String cycle = recupererCycle();
         ArrayList<Object> jsonObjet = new ArrayList<>();
         if (validerFormatEtExigence()) {
-            if (!AnalyseurJson.validerCycle(LISTE_CYCLE.get(0)) || !AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))
-                    || !AnalyseurJson.validerCycle(LISTE_CYCLE.get(2)) ) {
+            if (!(AnalyseurJson.validerCycle(LISTE_CYCLE.get(0)) || AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))
+                    || AnalyseurJson.validerCycle(LISTE_CYCLE.get(2))) ) {
                 jsonObjet.add (msgErreurCycleArchInvalide());
             } else {
                 if (cycle.equals(LISTE_CYCLE.get(0))) {
                     jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(0), DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE));
-                    msgErreurHeureSup10(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE);
                 } else if (cycle.equals(LISTE_CYCLE.get(1))) {
                     jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(1), DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX));
-                    msgErreurHeureSup10(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
                 } else if (cycle.equals(LISTE_CYCLE.get(2))) {
                     jsonObjet.addAll(AnalyseurJson.msgErreurs(LISTE_CYCLE.get(2), AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES));
-                    msgErreurHeureSup10(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
                 }
             }
         } else {
@@ -140,11 +138,8 @@ public class Architecte {
      * @throws ParseException
      * @throws IOException
      */
-    public JSONObject creationDeFichierDeSortieArch(String cycle)
-
-            throws ParseException,IOException{
-
-        ArrayList<Object> obj = msgErreurs ( cycle);
+    public JSONObject creationDeFichierDeSortieArch() throws ParseException,IOException{
+        ArrayList<Object> obj = msgErreurs ();
         JSONObject fichierSortie = new JSONObject();
         fichierSortie.put("complet",statusCompletArch());
         fichierSortie.put("erreurs",obj);
@@ -153,10 +148,14 @@ public class Architecte {
     }
 
 
-    public JSONObject creerFichierSortieCycleInvalide (String cycle) {
+    public JSONObject creerFichierSortieCycleInvalide (String cycle) throws ParseException {
         JSONObject fichierSortie = new JSONObject();
         fichierSortie.put("complet", "false");
-        fichierSortie.put("erreurs", msgErreurCycleArchInvalide());
+        if (!validerFormatEtExigence()) {
+            fichierSortie.put("erreurs", msgErreurs());
+        } else {
+            fichierSortie.put("erreurs", msgErreurCycleArchInvalide());
+        }
         return fichierSortie;
     }
 

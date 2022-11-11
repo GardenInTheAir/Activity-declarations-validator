@@ -22,19 +22,14 @@ public class Executable {
                 } else if (ordre.equalsIgnoreCase("Géologues")) {
                     fichier.sauvegarder(geo.creerFichierDeSortie(),args[1]);
                 } else if (ordre.equalsIgnoreCase("architectes")) {
-                    if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(0))) {
-                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
-                    } else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(1))) {
-                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
-                    } else if (cycleArchi.equals(Architecte.LISTE_CYCLE.get(2))) {
-                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(cycleArchi),args[1]);
+                    if (archi.LISTE_CYCLE.contains(cycleArchi)) {
+                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(), args[1]);
                     } else {
-                        throw new JSONException();
-                        //fichier.sauvegarder(archi.creerFichierSortieCycleInvalide(cycleArchi),args[1]);
+                        fichier.sauvegarder(archi.creerFichierSortieCycleInvalide(cycleArchi),args[1]);
                     }
                 } else {
+                    fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide(),args[1]);
                     throw new JSONException();
-                    //fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide(),args[1]);
                 }
             } catch (FileNotFoundException e) {
                 System.err.print("Erreur : chemin invalide ou fichier JSON mal formé ...!");
