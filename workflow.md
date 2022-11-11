@@ -18,7 +18,7 @@
 
            git checkout -b Fati 
 
-	   git checkout -b Hassi 
+	       git checkout -b Hassi 
  
            git  checkout -b nour
 
@@ -26,9 +26,9 @@
 
 >> On a apporter nos changements de code on faisant des commites et comme le HEAD ce situe 
 
-dans les nouvelles branches créer les changements ou bien les commites aurons lieu dans les 
+>> dans les nouvelles branches créer, les changements ou bien les commites aurons lieu dans les 
 
-nouvelles branches les commandes utilisés sont:
+>> nouvelles branches les commandes utilisés sont:
 
             git add <file> ou (.)
 
@@ -44,11 +44,11 @@ nouvelles branches les commandes utilisés sont:
 	     git push origin $nom_branche  
 
 
->> Et a chaque fois quand on veux faire un changement on clone, on deplace le HEAD vers
+>> Et à chaque fois quand on veux faire un changement on clone, on déplace le HEAD vers
 
-la branch volue et on pousse nos changements commandes utilisée:
+>> la branch volue et on pousse nos changements. Commandes utilisée:
 
-                  git checkout  <nom_branche>
+          git checkout  <nom_branche>
 
 		  git add <nom_fichier> ou (.)
 
@@ -61,9 +61,9 @@ la branch volue et on pousse nos changements commandes utilisée:
 
 >> dés qu'on est assuré du fonctionnement de notre code on effectue le dépôt dans la branche 
 
-main on utilisant les commandes
+>> master on utilisant les commandes
 
-           git checkout master        pour déplacer le HEAD dans le main 
+           git checkout master        pour déplacer le HEAD dans la branche master 
 
            git merge <nom_branch>     pour copier les modification faite dans la branche crée 
            
