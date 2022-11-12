@@ -1,4 +1,4 @@
-﻿# Équipe 12
+# Équipe 12
 
 ## Notre chef d'équipe est : Nour Abdou
 
@@ -29,8 +29,8 @@
 | 13h00 |    F | H ,F  | H,F ,N | H,F  ,N | H  ,N |  F ,N |    N |
 | 14h00 |      | H     | H ,F,N | H ,F ,N |   |    N |    N |
 | 15h00 |      |       |   |       |   |    N |     N |
-| 16h00 |      |       | V |       |   |     N | H ,F,N  |
-| 17h00 |      |       | V |       |   |      N | H  ,F ,N |
+| 16h00 |      |       |   |       |   |     N | H ,F,N  |
+| 17h00 |      |       |   |       |   |      N | H  ,F ,N |
 | 18h00 |      | H     | H |       | H |   N | H   ,F  ,N |
 | 19h00 |      | H     | H |       | H | H,N | H   ,F ,N |
 | 20h00 |      | H     | H |       | H | H ,N | H   ,F ,N |
