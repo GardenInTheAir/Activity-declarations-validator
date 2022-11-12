@@ -1,45 +1,32 @@
 # Style Java
 
-Le style doit être uniforme et suivre les standards du langage utilise, comme [Java Coding Conventions pour Java](https://www.oracle.com/technetwork/java/codeconventions-150003.pdf).
+Le style doit être uniforme et suivre les standards du langage utilisé, comme [Java Coding Conventions pour Java](https://www.oracle.com/technetwork/java/codeconventions-150003.pdf).
 
-### notes generales
-+ pas d'accents sur les lettres
-+ espaces >>> tabs
-+ 10 lignes de codes par fonctions/methodes ET LE MAIN
-+ les classes n'ont qu'une seule responsabilite
-+ responsabilite de la classe dans le nom
-+ erreurs de systemes doivent etre gere par le logiciel
-+ README le nom du fichier qui resume le contenu du repertoire
-+ la premiere ligne qui n'est pas un commentaire est une declaration de paquet.
-+ ensuite les declarations d'importations
+### Notes générales
++ Pas d'accents sur les lettres
++ Espaces >>> tabs
++ Les méthodes n'ont qu'une seule responsabilite
++ Erreurs de systèmes doivent être gérés par le logiciel 
++ README le nom du fichier qui résume le contenu du répertoire
 
-Quand une expression ne rentre pas sur une ligne, il faut coupe la ligne suivant les principes suivant:
-+ coupe apres une virgule
-+ coupe avant un operateur
-git add 
-• Prefer higher-level breaks to lower-level breaks.
-• Align the new line with the beginning of the expression at the same level on the previous
-line.
-• If the above rules lead to confusing code or to code that’s squished up against the right
-margin, just indent 8 spaces instead.
 
-### les commentaires
+### Les commentaires
 ``` java
 // commentaires dans le code
 /*
 * Cette methode...
 */
 ```
-Toutes les fichiers devraient avoir un commentaire de style-c, avec la date (version), le cours et une petite description du but du programme.
 
-### les variables
+### Les variables
 ``` java
 type variableNom = valeur;
-final int myNum = 15;
+final int DES_CONSTANTES = 15;
 String[] cars = {"Volvo", "BMW", "Ford", "Mazda"};
 int[][] myNumbers = { {1, 2, 3, 4}, {5, 6, 7} };
 ```
-### les opérateurs
+
+### Les opérateurs
 ```
 x += 1 //x = x + 1
 x -= 2 //x = x - 2
@@ -52,7 +39,8 @@ x ^= 8 //x = x ^ 8
 x >= 9 //x = x > 9
 x <= 10 //x = x < 10
 ```
-### les boucles
+
+### Les boucles
 ```java
 if (condition) {
   // block de code 
@@ -62,9 +50,9 @@ if (condition) {
   // block de code
 }
 ```
-
+```java
 variable = (condition) ? expressionTrue :  expressionFalse;
-
+```
 ```java
 while (condition) {
   // code block 
@@ -85,17 +73,21 @@ for (int i = 0; i < 5; i++) {
 for (type variableNom : arrayNom) {
   // code block
 }
-
 ```
 
-### les methodes
+### Les méthodes
 ```java
 static void maMethode() {
     // code
   }
-
 ```
-# Style Json
+# Style adopté
 
-Le style adopté par notre équipe est le style du langage java de base,on a utilisé
- des mots significatifs française pour les méthodes,les variables et les constantes.
+Le style adopté par notre équipe est le style du langage java de base. 
+On a utilisé des mots significatifs compréhensibles de la langue française pour les méthodes, les classes, les variables et les constantes.
+Pour les classe, le nom doit commencé par une majuscule et pour les méthodes le nom commence par une lettre miniscule. 
+On a utilisée la notation hongroise pour les méthodes et les variables.
+Pour les noms des constantes, sont en lettres majuscules avec un tiré bas entre chaque mot.
+Les déclarations des variables et des constantes se fait au début de chaque classe. 
+Ainsi, on a utilisé le java Doc pour les commentaires de chaque méthode et chaque classe.
+Dans les méthodes qui contiennent des if avec une seule expression, on n'a pas ajouté les acolades puisque c'est permis dans java.

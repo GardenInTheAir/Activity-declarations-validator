@@ -2,57 +2,78 @@
 
 ##  étape 1: 
 
->>Cchaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
+>>Chaque membre de l'équipe a crée une copie par cloner le projet on utilisant la commande :
 
- 
-    git clone https://gitlab.info.uqam.ca/abdou.nour/inf2050-a22-projet-equipe12.git
-
+                git clone ssh://user@host/path/to/repo.git
 
 ## étape 2:
 
- >> Chaque membre a crée une branche par la commande : git checkout -b $branch_name qui nous
+ >> Chaque membre a crée une branche par la commande : 
+  
+                git checkout -b $feature_name 
 
-  a permis à la fois de crée une branche et déplacer le HEAD vers celle-ci
+>> Cette commande nous a permis à la fois de crée une branche et déplacer le HEAD vers celle-ci
 
- >> Dans notre cas on a crée 3 branches 
+>> Dans notre cas on a crée 3 branches 
 
-    "git checkout -b Fati" 
-    
-     git checkout -b Hass 
+           git checkout -b Fati 
+
+	       git checkout -b Hassi 
  
-     git  checkout -b nour
+           git  checkout -b nour
 
 ## étape 3:
 
 >> On a apporter nos changements de code on faisant des commites et comme le HEAD ce situe 
 
-dans les nouvelles branches créer les changements ou bien les commites aurons lieu dans les 
+>> dans les nouvelles branches créer, les changements ou bien les commites aurons lieu dans les 
 
-nouvelles branches on a utilisé donc:
+>> nouvelles branches. Les commandes utilisés sont:
 
             git add <file> ou (.)
 
-            git commit -am "My feature is ready"
+            git commit -am "My feature is ready" 
+
+
         
 ## étape 4:
 
->> par la commande " git push origin $nom_branche " on pousse nos branches avec tout 
+>> On pousse nos branches avec tout changements déjà fait sur GitLab commande utilisé :
 
-changements déjà fait sur GitLab 
+             
+	     git push origin $nom_branche  
+
+
+>> Et à chaque fois quand on veux faire un changement on clone, on déplace le HEAD vers
+
+>> la branch volue et on pousse nos changements. Commandes utilisée:
+
+          git checkout  <nom_branche>
+
+		  git add <nom_fichier> ou (.)
+
+		  git commit -m "message_significatif"
+
+		  git push origin <nom_branch>
+
 
 ## étape 5: 
 
 >> dés qu'on est assuré du fonctionnement de notre code on effectue le dépôt dans la branche 
 
-main/master on utilisant les commandes:
+>> master on utilisant les commandes
 
-           "git checkout main"     pour déplacer le HEAD dans le main 
+           git checkout master        pour déplacer le HEAD dans la branche master 
 
-           "git merge <nom_branch>"   pour copier les modifications de la branche créer 
+           git merge <nom_branch>     pour copier les modification faite dans la branche crée 
            
-           vers la branche main/master
+                                      vers la branche master
 
-## étape 6:  création d'un merge request pour demander 
+## étape 6:  
 
-## étape 9:  Révision du code et le merge dans la branche master
+>> création du merge request pour que l'équipe voit le changement que chaque memdre veut le merger dans la branch master
 
+
+## étape 7:  Révision du code et le merge dans la branche master
+
+>> l'équipe révise et décide de merger ou bien modifier ou bien refuser le merge si les exigences demander par l'auteur du sprint non pas respecter

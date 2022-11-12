@@ -1,7 +1,7 @@
-# inf2050-G12-SPRINT1
+# inf2050-G12-SPRINT2
 
 
-## Outils pertinents :  
+## Outils pertinents
 Markdown : https://markdown-it.github.io/
 Git aide memoire : https://training.github.com/downloads/fr/github-git-cheat-sheet.pdf/  
 Intellij Community : https://www.jetbrains.com/idea/download/  
@@ -20,24 +20,35 @@ Use the built-in continuous integration in GitLab.
 
 ## Nom du groupe
 
-INF2050-groupe12-sprint1-aut2022.
+INF2050-groupe12-sprint2-aut2022.
 
 ## Description
-Ce logiciel est conçu pour valider les déclarations d'activités de formation continue, effectués durant une période donnée, pour les membres d'un ordre professionnel selon les critères imposées par cet ordre. Dans le cas présent, l'ordre impose que la période en question, appelée un cycle, soit de 2 ans et que les membres de l'ordre effectuent un minimum de 40 heures de formation continue durant ce cycle. Ainsi, le logiciel validera la formation des membres en annonçant que la formation est complète.
+Ce logiciel est conçu pour valider les déclarations d'activités de formation continue, effectués durant une période donnée, pour les membres d'un ordre professionnel soit architectes, géologues ou psychologues selon les critères imposées par cet ordre. Dans le cas présent, pour chaque ordre on doit valider des nouvelles exigences comme suit :
+
+- Pour l'ordre d'architectes, ceux sont les mêmes exigences du sprint 1 en plus d'avoir deux cycles de plus à valider et les membres
+de l'ordre effectuent 42 heures de formation.
+
+- L'ordre de géologues impose que le cycle soit d'une durée de 3 ans, que le nombre minimum de formation soit de 55 heures
+ainsi que le champ "heures_transferees_de_cyle_precedant" ne doit pas exister et d'autre exigences au niveau des 
+activitées suivantes: "cours", "projet de recherche" et " groupe de discussion".
+
+- L'ordre de psychologues impose que la période en question, appelée un cycle, soit de 5 ans et que les membres de l'ordre
+effectuent un minimum de 90 heures de formation continue durant ce cycle. En plus le champ "heures_transferees_de_cyle_precedant" ne doit pas exister ainsi que d'autre exigences pour les activitees "cours" et "conference" doivent être respectées.
+
+Ainsi, le logiciel validera la formation des membres en annonçant que la formation est complète.
+
 
 ## Installation et usage
 
-Pour que ce logiciel fonction bien il faut : 
+Dans ce sprint 2, on a utilisé l'outil de de construction d'application et de gestion de développement, Maven. Donc, on doit suivre les conventions de Maven.
 
-Installez le fichier Json que vous voulez traiter à la racine du projet.
-
-changez la configuration et mettez deux arguments le nom du fichier d'entrer et le nom du fichier de sortie et modifiez la configuration pour que le fichier Executable.java soit l'executable.
-
-Modifiez le nom de fichier "declaration.json" qu'est dans le fichier Executable.java par le nom du fichier Json que vous voulez le traiter qui doit être installer à la racine sinon vous le remplacez par le chemin absolu du fichier Json.
-
-Installez les fichier Executable.java, AnalyseurJson.java, AnalyseurArgs.java, ProjetException.java à la racine.
-
-compilez et executez.
+Pour que ce logiciel fonctionne bien il faut : 
+1. Ajouter toutes les dépendances nécessaires dans le fichier pom.xml qui est installé à la racine du projet.
+2. Installer le fichier Json que vous voulez traiter dans src/main/resources.
+3. Changer la configuration pour mettre deux arguments le nom du fichier d'entrée et le nom du fichier de sortie  et pour rendre le fichier Executable.java l'executable.
+4. Installer les fichiers Executable.java, AnalyseurJson.java, AnnalyseursArgs.java, Architecte.java, Geologue.java et Psycologue.java dans src/main/java.
+5. Installer les fichiers ArchitecteTest.java, AnalyseurJsonTest.java, GeologueTest.java et PsycologueTest.java dans src/test/java .
+6. Compiler et exécuter.
 
 ## Support
 
@@ -50,4 +61,4 @@ kabbou.fatima_zahra@courrier.uqam.ca
 
 ## Auteurs
 
-Fatima zahra kabbou, Nour Abdou, Hamadache Hassina, Coto-mendoza Vanessa
+Fatima zahra kabbou, Nour Abdou, Hamadache Hassina
