@@ -1,4 +1,4 @@
-﻿# inf2050-G12-SPRINT2
+# inf2050-G12-SPRINT2
 
 
 ## Outils pertinents
@@ -42,7 +42,7 @@ Ainsi, le logiciel validera la formation des membres en annonçant que la format
 
 Dans ce sprint 2, on a utilisé l'outil de de construction d'application et de gestion de développement, Maven. Donc, on doit suivre les conventions de Maven.
 
-Pour que ce logiciel fonction bien il faut : 
+Pour que ce logiciel fonctionne bien il faut : 
 1. Ajouter toutes les dépendances nécessaires dans le fichier pom.xml qui est installé à la racine du projet.
 2. Installer le fichier Json que vous voulez traiter dans src/main/resources.
 3. Changer la configuration pour mettre deux arguments le nom du fichier d'entrée et le nom du fichier de sortie  et pour rendre le fichier Executable.java l'executable.
