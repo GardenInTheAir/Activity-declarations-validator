@@ -1,10 +1,3 @@
-/**
- * Cette classe fait la manipulation d'un fichier JSON si l'ordre à traiter est geologue en suivant les exigences
- * du projet Sprint 2 et quelque exigences du sprint 1 du cours INF2050.
- * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
- * @date : 13 novembre 2022
- */
-
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -13,7 +6,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
 
 public class Psychologue {
     private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -103,7 +95,8 @@ public class Psychologue {
     public int calculerTotalHeuresCycle () throws ParseException {
         return calculerHeuresCours() + calculerHeuresCategoriesMin17h()
                 + AnalyseurJson.validerHeureMax(calculerHeuresConferences(),MAX_HEURES_CONFERENCE)
-                + AnalyseurJson.calculerHeuresActivitesSecondaires(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
+                + AnalyseurJson.calculerHeuresActivitesSecondaires17(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
+                + AnalyseurJson.calculerHeuresActivitesSecondaires23(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
     }
 
     // ---------------------- Methodes de validation ------------------------ //
@@ -136,6 +129,7 @@ public class Psychologue {
         return AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE);
     }
 
+
     /**
      * Cette methode verifie si le cycle est complet.
      * @return true si le cycle est complet, false sinon.
@@ -143,7 +137,8 @@ public class Psychologue {
      */
     public boolean statusCompletPsycho () throws ParseException {
         return AnalyseurJson.validerFormatEtExigencePsychoGeo()
-                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle();
+                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle()
+                && verifierMinHeuresCours() && verifierMinHeuresCategories17h();
     }
 
     // -------------------------- Messages erreurs -------------------------- //
@@ -168,7 +163,7 @@ public class Psychologue {
     public void msgErreurMinHeuresCategories17h () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCategoriesMin17h(),AnalyseurJson.HEURE_GRP_DISC_REDA_PROF_MAX)) {
             msgErreurs.add("Le nombre d'heures déclarees dans les categories " + LISTE_CATEGORIES_MIN_17H + " ont un total de "
-                    + calculerHeuresConferences() + " heures. Il faut avoir au moins 17 heures.");
+                    + calculerHeuresCategoriesMin17h() + " heures. Il faut avoir au moins 17 heures.");
         }
     }
 
@@ -178,8 +173,7 @@ public class Psychologue {
      */
     public void msgErreurMinHeuresCycle () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE)) {
-            msgErreurs.add("Le minimum de 90 heures par cycle n'est pas atteint. " + (MIN_HEURES_CYCLE-calculerTotalHeuresCycle())
-                    + " heures vous restent pour que votre cycle soit complet et valide.");
+            msgErreurs.add("Le minimum de 90 heures par cycle n'est pas atteint. ");
         }
     }
 

@@ -59,8 +59,6 @@ public class Geologues {
     //----------------------------------constructeur----------------------------------------------------//
     public Geologues() {
     }
-
-
     //--------------------------------------Les méthodes de calcule-------------------------------------//
 
     /**
@@ -70,12 +68,14 @@ public class Geologues {
      */
     public int calculerHeuresCours() throws ParseException{
         int nbrHeures = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (((String)activites.get("categorie")).equals("cours") && AnalyseurJson.validerDate((String)
-                    activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                    nbrHeures += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if(AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (((String) activites.get("categorie")).equals("cours") && AnalyseurJson.estEntierPositif(activites.get("heures"))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+            }
         }
         return nbrHeures;
     }
@@ -86,13 +86,15 @@ public class Geologues {
      */
     public int calculerHeuresProjetDeRech() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = ( JSONObject ) arrayObj;
-            if (((String)activites.get("categorie")).equals("projet de recherche") &&
-                    AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if (AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (((String) activites.get("categorie")).equals("projet de recherche") && (AnalyseurJson.estEntierPositif(activites.get("heures")))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
             }
+        }
         return nbrHeure;
     }
     /**
@@ -102,12 +104,14 @@ public class Geologues {
      */
     public int calculerHeuresGroupeDeDiscussion() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if ((( String ) activites.get( "categorie" )).equals( "groupe de discussion" ) &&
-                    AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                    nbrHeure += AnalyseurJson.validerHeureMax( (int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if(AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (((String) activites.get("categorie")).equals("groupe de discussion") && (AnalyseurJson.estEntierPositif(activites.get("heures")))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+            }
         }
         return nbrHeure;
     }
@@ -118,12 +122,14 @@ public class Geologues {
      */
     public int calculerHeuresPresentation() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = (JSONArray)AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject)arrayObj;
-            if (((String)activites.get("categorie")).equals("présentation") &&
-                    AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if(AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (((String) activites.get("categorie")).equals("présentation") && (AnalyseurJson.estEntierPositif(activites.get("heures")))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+            }
         }
         return AnalyseurJson.validerHeureMax(nbrHeure ,HEURE_ACTIVITE_MAX_PRESENTATION);
     }
@@ -134,13 +140,15 @@ public class Geologues {
      */
     public int calculerHeuresRedactionProf() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = (JSONArray)AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (((String)activites.get("categorie")).equals("rédaction professionnelle") &&
-                    AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                    nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if(AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (((String) activites.get("categorie")).equals("rédaction professionnelle") && (AnalyseurJson.estEntierPositif(activites.get("heures")))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
             }
+        }
         return AnalyseurJson.validerHeureMax(nbrHeure , HEURE_CATEGORIES_17H_MIN);
     }
     /**
@@ -150,12 +158,14 @@ public class Geologues {
      */
     public int calculerHeuresListeMin17() throws ParseException{
         int nbrHeure = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (AnalyseurJson.verifierCategoriesExiste(CATEGORIES_17H_MIN,(String) activites.get("categorie"))
-                    && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_GEO,DATE_APRES_GEO))
-                nbrHeure += AnalyseurJson.validerHeureMax((int)activites.get("heures"),HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+        if(AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (AnalyseurJson.verifierCategoriesExiste(CATEGORIES_17H_MIN, (String) activites.get("categorie")) && (AnalyseurJson.estEntierPositif(activites.get("heures")))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_GEO, DATE_APRES_GEO))
+                    nbrHeure += AnalyseurJson.validerHeureMax((int) activites.get("heures"), HEURE_ACTIVITE_MAX_DANS_UNE_JOURNNEE);
+            }
         }
         return nbrHeure;
     }
@@ -218,7 +228,9 @@ public class Geologues {
      */
     public boolean statusCompletGeo () throws ParseException {
         return AnalyseurJson.validerFormatEtExigencePsychoGeo()
-                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle();
+                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle()
+                && verifierMinHeuresCours() && verifierMinHeuresCategories17h() && verifierMinHrsGroupeDeDiscussion()
+                && verifierMinHrsProjetDeRech();
     }
 
     //----------------------------------------methodes d'affichage--------------------------------------------//
@@ -241,7 +253,6 @@ public class Geologues {
      */
     public void msgErreurCategoProjetDeRech () throws ParseException {
         if ( !AnalyseurJson.validerHeureMinAtteinte (calculerHeuresProjetDeRech(), HEURE_PROJET_DE_RECHERCHE_MIN) )
-
             msgErreurs.add("Le nombre d'heures déclarées dans la categorie projet de recherche est de " + calculerHeuresProjetDeRech() +
                     ". Il faut avoir au moins 3 heures dans cette categorie.");
     }
@@ -252,7 +263,6 @@ public class Geologues {
      */
     public void msgErreurCategoGroupeDeDiscussion() throws ParseException {
         if ( !AnalyseurJson.validerHeureMinAtteinte (calculerHeuresGroupeDeDiscussion(), HEURE_GROUPE_DE_DISCUSSION_MIN))
-
             msgErreurs.add("Le nombre d'heures déclarées dans la categorie groupe de discussion est de " + calculerHeuresGroupeDeDiscussion() +
                     ". Il faut avoir au moins une heure dans cette categorie.");
     }
@@ -262,12 +272,9 @@ public class Geologues {
      * @throws ParseException
      */
     public void msgErreurMinHeuresCategories17h () throws ParseException {
-
         if (!verifierMinHeuresCategories17h())
-
             msgErreurs.add("Le nombre d'heures déclarees dans les categories " + CATEGORIES_17H_MIN + " ont un total de "
                     + calculerHeuresListeMin17() + " heures. Il faut avoir au moins 17 heures Dans toutes cettes categories.");
-
     }
     /**
      * Méthode qui ajoute un message d'erreur dans la liste msgErreurs si le nombre d'heures des activites dans la liste
@@ -276,10 +283,8 @@ public class Geologues {
      */
     public void msgErreurMinHeuresCycle() throws ParseException {
         if (!verifierMinHeuresCycle())
-
             msgErreurs.add("Le minimum de 55 heures par cycle n'est pas atteint. " + AnalyseurJson.heuresManquantes
                     (CYCLE, HEURE_CYCLE_MIN,calculerTotalHeuresCycle()) + " heures vous restent pour que votre cycle soit complet et valide.");
-
     }
     /**
      * Cette methode execute l'ajout des messages d'erreur a la liste msgErreurs si l'atteinte du minimum d'heures pour les
@@ -289,15 +294,11 @@ public class Geologues {
     public void msgErreurVerifications() throws ParseException {
         if (AnalyseurJson.verifierHeuresSupA10())
             AnalyseurJson.msgErreurMax10hParJour(msgErreurs,DATE_AVANT_GEO,DATE_APRES_GEO);
-        if (!verifierMinHeuresCours()) msgErreurCategoCours();
-        if ( !verifierMinHrsGroupeDeDiscussion())
-            msgErreurCategoGroupeDeDiscussion();
-        if ( !verifierMinHrsProjetDeRech())
-            msgErreurCategoProjetDeRech();
-        if (!verifierMinHeuresCategories17h())
-            msgErreurMinHeuresCategories17h();
-        if (!verifierMinHeuresCycle())
-            msgErreurMinHeuresCycle();
+        if (!verifierMinHeuresCours())              msgErreurCategoCours();
+        if ( !verifierMinHrsGroupeDeDiscussion())   msgErreurCategoGroupeDeDiscussion();
+        if ( !verifierMinHrsProjetDeRech())         msgErreurCategoProjetDeRech();
+        if (!verifierMinHeuresCategories17h())      msgErreurMinHeuresCategories17h();
+        if (!verifierMinHeuresCycle())              msgErreurMinHeuresCycle();
     }
     /**
      * Cette methode execute l'ajout des messages d'erreur a la liste msgErreurs si les conditions de date et des

@@ -13,14 +13,17 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.text.ParseException;
 
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
 class ArchitecteTest {
     AnalyseurJson fichier;
     Architecte architecte;
 
     @BeforeEach
-    void setUp() throws ParseException, IOException {
+    void setUp() throws IOException, ParseException {
         fichier = new AnalyseurJson("src/main/resources/declaration.json");
         fichier.recupererJson();
+        architecte = new Architecte();
     }
 
     @AfterEach
@@ -37,7 +40,7 @@ class ArchitecteTest {
 
         //Assertions.assertEquals(cycle1, cycle3);
         Assertions.assertNotEquals(cycle1, cycle3);
-        System.out.println(architecte.recupererCycle ());
+        System.out.println(architecte.recupererCycle());
     }
 
     @Test
@@ -46,44 +49,53 @@ class ArchitecteTest {
         String cycle2 = "2018-2020";
         String cycle3 = "2016-2018";
 
-        Assertions.assertFalse(architecte.statusCompletArch(cycle1));
-        Assertions.assertFalse(architecte.statusCompletArch(cycle2));
-        Assertions.assertFalse(architecte.statusCompletArch(cycle3));
+        Assertions.assertFalse(architecte.statusCompletArch());
+        Assertions.assertFalse(architecte.statusCompletArch());
+        Assertions.assertFalse(architecte.statusCompletArch());
     }
 
     @Test
     void msgErreurCycleArchInvalide() {
         String message1 = "";
-        String cycle1 = "2021-2023";
-        String cycle2 = "2018-2020";
-        String cycle3 = "2016-2018";
+        String message3 = null;
         String message2 = "Cycle non valide.";
 
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide(cycle1));
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide(cycle2));
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide(cycle3));
+        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
+        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
+        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
 
     }
 
     @Test
-    void msgErreurs() throws ParseException {
-        String cycle1 = "2021-2023";
-        String cycle2 = "2018-2020";
-        String cycle3 = "2016-2018";
+    void msgErreurs() {
+        assertThrows(ParseException.class, () -> {
+            architecte.msgErreurs();
+            System.out.println(architecte.msgErreurs());
+        });
 
-        System.out.println(architecte.msgErreurs(cycle1));
-        System.out.println(architecte.msgErreurs(cycle2));
-        System.out.println(architecte.msgErreurs(cycle3));
     }
 
     @Test
-    void creationDeFichierDeSortieArch() throws ParseException, IOException {
+    void creationDeFichierDeSortieArch() {
+
+        assertThrows(ParseException.class, () -> {
+            architecte.creationDeFichierDeSortieArch();
+            System.out.println(architecte.creationDeFichierDeSortieArch());
+        });
+        assertThrows(IOException.class, () -> {
+            architecte.creationDeFichierDeSortieArch();
+        });
+    }
+
+    @Test
+    void creerFichierSortieCycleInvalide() {
         String cycle1 = "2021-2023";
         String cycle2 = "2018-2020";
         String cycle3 = "2016-2018";
 
-        System.out.println(architecte.creationDeFichierDeSortieArch(cycle1));
-        System.out.println(architecte.creationDeFichierDeSortieArch(cycle2));
-        System.out.println(architecte.creationDeFichierDeSortieArch(cycle3));
+        assertThrows(ParseException.class, () -> {
+            architecte.creerFichierSortieCycleInvalide(cycle1);
+            System.out.println(architecte.creationDeFichierDeSortieArch());
+        });
     }
 }

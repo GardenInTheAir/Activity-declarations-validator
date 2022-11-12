@@ -5,6 +5,7 @@
  * @date : 13 novembre 2022
  */
 
+import net.sf.json.JSONObject;
 import org.junit.jupiter.api.*;
 
 import java.io.IOException;
@@ -20,7 +21,7 @@ class AnalyseurJsonTest {
     AnalyseurJson fichier;
 
        @BeforeEach
-       void setUp() throws ParseException, IOException {
+       void setUp() throws IOException {
 
            fichier = new AnalyseurJson("src/main/resources/declaration.json");
            fichier.recupererJson();
@@ -220,12 +221,12 @@ class AnalyseurJsonTest {
    }
     @Test
     void ensembleDeMsgErreurs() throws ParseException {
-           String cycle ="2021-2023";
-           Date datAvant = fichier.DATE_AVANT;
-           Date datApres = fichier.DATE_APRES;
-
-           System.out.println(fichier.ensembleDeMsgErreurs(cycle, datAvant, datApres));
-
+        String cycle = "2021-2023";
+        Date datAvant = fichier.DATE_AVANT;
+        Date datApres = fichier.DATE_APRES;
+        assertThrows(ParseException.class, () -> {
+            fichier.ensembleDeMsgErreurs(cycle, datAvant, datApres);
+        });
     }
     @Test
 
@@ -236,6 +237,27 @@ class AnalyseurJsonTest {
 
         System.out.println(fichier.msgErreurs(cycle, datAvant, datApres));
 
+    }
+    @Test
+    void validerHeuresCycleArchi() throws ParseException {
+        Date datAvant = fichier.DATE_AVANT;
+        Date datApres = fichier.DATE_APRES;
+        Assertions.assertTrue(fichier.validerHeuresCycleArchi(datAvant, datApres));
+
+    }
+    @Test
+    void creerFichierSortieOrdreInvalide (){
+
+        assertThrows(ParseException.class, () -> {
+            fichier.creerFichierSortieOrdreInvalide ();
+            System.out.println(fichier.creerFichierSortieOrdreInvalide ());
+        });
+    }
+    @Test
+    void sauvegarder(){
+        assertThrows(IOException.class, () -> {
+            fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide (), "src/main/resources/resultat.json");
+        });
     }
 
 }

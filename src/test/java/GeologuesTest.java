@@ -25,7 +25,7 @@ class GeologuesTest {
     }
 
     @BeforeEach
-    void setUp() throws ParseException, IOException {
+    void setUp() throws IOException {
 
         geo = new Geologues();
         fichier = new AnalyseurJson("src/main/resources/declaration.json");
@@ -138,24 +138,42 @@ class GeologuesTest {
         Assertions.assertTrue(geo.verifierMinHeuresCycle());
     }
     @Test
+    void verifierMinHrsGroupeDeDiscussion() throws ParseException {
+        Assertions.assertTrue(geo.verifierMinHrsGroupeDeDiscussion());
+    }
+    @Test
     void statusCompletGeo() throws ParseException {
         System.out.println(geo.statusCompletGeo());
         Assertions.assertTrue(geo.statusCompletGeo());
     }
+    @Test
+    void msgErreurVerifications() {
+        assertThrows(ParseException.class, () -> {
+            geo.msgErreurVerifications();
+        });
 
+    }
+    @Test
+    void msgErreurDateEtActivitesNonReconnues () {
+        assertThrows(ParseException.class, () -> {
+            geo.msgErreurDateEtActivitesNonReconnues ();
+        });
 
-
+    }
 
     @Test
     void msgErreurGlobal() throws ParseException {
-        System.out.println(geo.msgErreurGlobal());
-        System.out.println(geo.msgErreurGlobal().size());
+        assertThrows(ParseException.class, () -> {
+            geo.msgErreurGlobal();
+            System.out.println(geo.msgErreurGlobal());
+        });
     }
 
     @Test
     void creerFichierDeSortie() {
             assertThrows(ParseException.class, () -> {
                 geo.creerFichierDeSortie();
+                System.out.println(geo.creerFichierDeSortie());
             });
             assertThrows(IOException.class, () -> {
                 geo.creerFichierDeSortie();
@@ -164,9 +182,6 @@ class GeologuesTest {
 
     @Test
     void sauvegarder() {
-        assertThrows(ParseException.class, () -> {
-            geo.sauvegarder(geo.creerFichierDeSortie(), "src/main/resources/resultat.json");
-        });
         assertThrows(IOException.class, () -> {
             geo.sauvegarder(geo.creerFichierDeSortie(), "src/main/resources/resultat.json");
         });
