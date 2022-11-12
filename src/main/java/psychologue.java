@@ -1,7 +1,6 @@
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
-import javax.swing.plaf.synth.SynthOptionPaneUI;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -10,16 +9,20 @@ import java.util.List;
 
 public class Psychologue {
     private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    private static final String MSG_FORMAT_INVALIDE = "Le format du fichier et/ou les exigences des champs ne sont pas respectés !";
+    private static final String MSG_CYCLE_INVALIDE = "Cycle invalide !";
+    private static final String MSG_HEURES_CYCLE_NON_ATTEINTES = "Le minimum de 90 heures par cycle n'est pas atteint.";
+    public final ArrayList<String> LISTE_CATEGORIES_MIN_17H = new ArrayList<>(List.of("atelier", "séminaire",
+            "colloque","lecture dirigée"));
     public final Date DATE_AVANT_PSYCHO = dateFormat.parse("2017-12-31");
     public final Date DATE_APRES_PSYCHO = dateFormat.parse("2023-01-02");
     public final String CYCLE = "2018-2023";
-    public static final int MAX_HEURES_PAR_ACTIVITE_PAR_JOUR = 10;
+    public final int MAX_HEURES_PAR_ACTIVITE_PAR_JOUR = 10;
     public final int MIN_HEURES_COURS = 25;
     public final int MAX_HEURES_CONFERENCE = 15;
     public final int MIN_HEURES_CYCLE = 90;
     public ArrayList<Object> msgErreurs = new ArrayList<>();
-    public final ArrayList<String> LISTE_CATEGORIES_MIN_17H = new ArrayList<>(List.of("atelier", "séminaire",
-            "colloque","lecture dirigée"));
+
 
 
     // --------------------------- Constructeur ----------------------------- //
@@ -96,8 +99,10 @@ public class Psychologue {
     public int calculerTotalHeuresCycle () throws ParseException {
         return calculerHeuresCours() + calculerHeuresCategoriesMin17h()
                 + AnalyseurJson.validerHeureMax(calculerHeuresConferences(),MAX_HEURES_CONFERENCE)
-                + AnalyseurJson.calculerHeuresActivitesSecondaires17(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
-                + AnalyseurJson.calculerHeuresActivitesSecondaires23(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
+                + AnalyseurJson.calculerHeuresPresentation(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
+                + AnalyseurJson.calculerHeuresRedactionProf(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
+                + AnalyseurJson.calculerHeuresProjetDeRech(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
+                + AnalyseurJson.calculerHeuresGroupeDeDiscussion(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
     }
 
     // ---------------------- Methodes de validation ------------------------ //
@@ -152,9 +157,10 @@ public class Psychologue {
     public void msgErreurMinHeuresCours () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCours(),MIN_HEURES_COURS)) {
             msgErreurs.add("Le nombre d'heures déclarees dans la categorie cours est de " + calculerHeuresCours()
-            + ". Il faut avoir au moins 25 heures dans cette categorie.");
+                    + ". Il faut avoir au moins 25 heures dans cette categorie.");
         }
     }
+
 
     /**
      * Cette methode ajoute un message d'erreur a la liste msgErreurs si le minimum d'heures pour les categories de la
@@ -164,7 +170,7 @@ public class Psychologue {
     public void msgErreurMinHeuresCategories17h () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCategoriesMin17h(),AnalyseurJson.HEURE_GRP_DISC_REDA_PROF_MAX)) {
             msgErreurs.add("Le nombre d'heures déclarees dans les categories " + LISTE_CATEGORIES_MIN_17H + " ont un total de "
-            + calculerHeuresCategoriesMin17h() + " heures. Il faut avoir au moins 17 heures.");
+                    + calculerHeuresCategoriesMin17h() + " heures. Il faut avoir au moins 17 heures.");
         }
     }
 
@@ -174,7 +180,7 @@ public class Psychologue {
      */
     public void msgErreurMinHeuresCycle () throws ParseException {
         if (!AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE)) {
-            msgErreurs.add("Le minimum de 90 heures par cycle n'est pas atteint. ");
+            msgErreurs.add(MSG_HEURES_CYCLE_NON_ATTEINTES);
         }
     }
 
@@ -206,12 +212,6 @@ public class Psychologue {
             msgErreurs.addAll(AnalyseurJson.msgErreurActivitesNonReconnues(AnalyseurJson.CATEGORIES));
         if (AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()) != null)
             msgErreurs.add(AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()));
-        System.out.println("heures cycle total : " + calculerTotalHeuresCycle());
-        System.out.println("heures conferences: " + calculerHeuresConferences());
-        System.out.println("heures cours : " + calculerHeuresCours());
-        System.out.println("heures min 17 : " + calculerHeuresCategoriesMin17h());
-        System.out.println("heures max 23 : " + AnalyseurJson.calculerHeuresActivitesSecondaires23(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO));
-        System.out.println("heures max 17 : " + AnalyseurJson.calculerHeuresActivitesSecondaires17(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO));
     }
 
     /**
@@ -221,9 +221,9 @@ public class Psychologue {
      */
     public ArrayList<Object> msgErreurGlobal () throws ParseException {
         if (!AnalyseurJson.validerFormatEtExigencePsychoGeo()) {
-            msgErreurs.add("Le format du fichier et/ou les exigences des champs ne sont pas respectés !");
+            msgErreurs.add(MSG_FORMAT_INVALIDE);
         } else if (!AnalyseurJson.validerCycle(CYCLE)) {
-            msgErreurs.add("Cycle invalide !");
+            msgErreurs.add(MSG_CYCLE_INVALIDE);
         } else {
             msgErreurVerifications();
             msgErreurDateEtActivitesNonReconnues();
@@ -244,7 +244,6 @@ public class Psychologue {
         JSONObject fichierSortie = new JSONObject();
         fichierSortie.put("complet", statusCompletPsycho());
         fichierSortie.put("erreurs", obj);
-
         return fichierSortie;
     }
 

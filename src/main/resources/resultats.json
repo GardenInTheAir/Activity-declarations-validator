@@ -1,4 +1,10 @@
 {
-  "complet": true,
-  "erreurs": ["L'activité Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans compte plus que 10 heures durant la journée. Seulement 10 heures seront comptabilisées."]
+  "complet": false,
+  "erreurs":   [
+    "L'activité cours à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans compte plus que 10 heures durant la journée. Seulement 10 heures seront comptabilisées.",
+    "L'activité redaction d'établissements architecturaux compte plus que 10 heures durant la journée. Seulement 10 heures seront comptabilisées.",
+    "L'activité atelier pour le magazine Architecture moderne compte plus que 10 heures durant la journée. Seulement 10 heures seront comptabilisées.",
+    "Le nombre d'heures déclarees dans les categories [atelier, séminaire, colloque, lecture dirigée] ont un total de 4 heures. Il faut avoir au moins 17 heures.",
+    "L'activité visite dont la description est : Séminaire sur l'architecture contemporaine est dans une catégorie non reconnue. Elle sera ignorée."
+  ]
 }

@@ -16,17 +16,12 @@ public class Executable {
             try {
                 fichier.recupererJson();
                 String ordre = fichier.recupererOrdre();
-                String cycleArchi = archi.recupererCycle();
                 if (ordre.equalsIgnoreCase("psychologues")) {
                     fichier.sauvegarder(psycho.creerFichierDeSortie(),args[1]);
                 } else if (ordre.equalsIgnoreCase("Géologues")) {
                     fichier.sauvegarder(geo.creerFichierDeSortie(),args[1]);
                 } else if (ordre.equalsIgnoreCase("architectes")) {
-                    if (archi.LISTE_CYCLE.contains(cycleArchi)) {
-                        fichier.sauvegarder(archi.creationDeFichierDeSortieArch(), args[1]);
-                    } else {
-                        fichier.sauvegarder(archi.creerFichierSortieCycleInvalide(cycleArchi),args[1]);
-                    }
+                    fichier.sauvegarder(archi.creationDeFichierDeSortieArch(), args[1]);
                 } else {
                     fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide(),args[1]);
                     throw new JSONException();
