@@ -28,7 +28,7 @@
 
 >> dans les nouvelles branches créer, les changements ou bien les commites aurons lieu dans les 
 
->> nouvelles branches les commandes utilisés sont:
+>> nouvelles branches. Les commandes utilisés sont:
 
             git add <file> ou (.)
 
@@ -74,6 +74,6 @@
 >> création du merge request pour que l'équipe voit le changement que chaque memdre veut le merger dans la branch master
 
 
-## étape 9:  Révision du code et le merge dans la branche master
+## étape 7:  Révision du code et le merge dans la branche master
 
 >> l'équipe révise et décide de merger ou bien modifier ou bien refuser le merge si les exigences demander par l'auteur du sprint non pas respecter
