@@ -89,5 +89,10 @@ static void maMethode() {
 Le style adopté par notre équipe est le style du langage java de base,on a utilisé
 des mots significatifs compréhensibles de la longue française pour les méthodes,les classes ,
 les variables et les constantes.
+Pour les classe le nom doit commencé par une majuscule et pour les methodes le nom commence par une lettre 
+miniscule, on a utilisée la notation hongroise pour les methodes et les variables.
+Pour les constantes les noms sont en lettremajusculeavec un tiré bas entre chaque mot.
 Les déclaration des variables et des constantes se fait au debut de chaque classe. Ainsi
 on a utiliser le java Doc pour les commentaires de chaque méthodes et chaque classes.
+dans les methodes qui contient des if avec une seule expression, on a pas ajouter les acolades puisque
+c'est permis dans java.

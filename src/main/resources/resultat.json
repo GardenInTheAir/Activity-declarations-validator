@@ -1,0 +1,7 @@
+{
+  "complet": true,
+  "erreurs":   [
+    "L'activité voyage dont la description est : Visite d'établissements architecturaux est dans une catégorie non reconnue. Elle sera ignorée.",
+    "L'activité Cours sur la déontologie compte plus que 10 heures durant la journée. Seulement 10 heures seront comptabilisées."
+  ]
+}

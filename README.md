@@ -20,7 +20,7 @@ Use the built-in continuous integration in GitLab.
 
 ## Nom du groupe
 
-INF2050-groupe12-sprint1-aut2022.
+INF2050-groupe12-sprint2-aut2022.
 
 ## Description
 Ce logiciel est conçu pour valider les déclarations d'activités de formation continue, effectués durant une période 
@@ -42,15 +42,15 @@ Ainsi, le logiciel validera la formation des membres en annonçant que la format
 
 
 ## Installation et usage
-Dans ce sprint2 ,on a utilisee Maven donc on doit suivre les convention de maven
+Dans ce sprint2 ,on a utilisee Maven donc on doit suivre les conventions de maven
 Pour que ce logiciel fonction bien il faut : 
-Ajouter tous les dependances necessaire  dans le pom.xml
+Ajouter tous les dependances necessaire  dans le pom.xml qui est installé a la racine de projet
 Installez le fichier Json que vous voulez traiter dans src/main/resources.
 
 changez la configuration et mettez deux arguments le nom du fichier d'entrer et le nom du fichier de sortie et modifiez
 la configuration pour que le fichier Executable.java soit l'executable.
 
-vous voulez le traiter qui doit être installer à src/main/resources.
+le fichier que vous voulez le traiter  doit être installer à src/main/resources.
 
 Installez les fichiers Executable.java, AnalyseurJson.java, AnalyseurArgs.java, Architecte.java ,Geologue.java
  et Psycologue.java dans src/main/java .
@@ -70,4 +70,4 @@ kabbou.fatima_zahra@courrier.uqam.ca
 
 ## Auteurs
 
-Fatima zahra kabbou, Nour Abdou, Hamadache Hassina, Coto-mendoza Vanessa
+Fatima zahra kabbou, Nour Abdou, Hamadache Hassina
