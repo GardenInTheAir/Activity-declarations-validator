@@ -1,3 +1,10 @@
+/**
+ * Cette classe fait la manipulation d'un fichier JSON en suivant les exigences du projet Sprint 2 et quelque exigences du sprint 1
+ * du cours INF2050.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 13 novembre 2022
+ */
+
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;

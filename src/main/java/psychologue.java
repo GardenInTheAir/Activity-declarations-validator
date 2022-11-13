@@ -1,3 +1,10 @@
+/**
+ * Cette classe fait la manipulation d'un fichier JSON si l'ordre à traiter est psychologues en suivant les exigences
+ * du projet Sprint 2 et quelque exigences du sprint 1 du cours INF2050.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 13 novembre 2022
+ */
+
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -6,6 +13,8 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+
+
 
 public class Psychologue {
     private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -43,12 +52,14 @@ public class Psychologue {
      */
     public int calculerHeuresCours() throws ParseException {
         int nbrHeures = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (activites.get("categorie").equals("cours")
-                    && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO) ) {
-                nbrHeures += AnalyseurJson.validerHeureMax((int)activites.get("heures"),MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+        if (AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (activites.get("categorie") != null && activites.get("categorie").equals("cours")
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
+                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+                }
             }
         }
         return nbrHeures;
@@ -61,12 +72,14 @@ public class Psychologue {
      */
     public int calculerHeuresConferences() throws ParseException {
         int nbrHeures = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (activites.get("categorie").equals("conférence")
-                    && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO) ) {
-                nbrHeures += AnalyseurJson.validerHeureMax((int)activites.get("heures"),MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+        if (AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (activites.get("categorie") != null && activites.get("categorie").equals("conférence")
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
+                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+                }
             }
         }
         return nbrHeures;
@@ -79,12 +92,14 @@ public class Psychologue {
      */
     public int calculerHeuresCategoriesMin17h () throws ParseException {
         int nbrHeures = 0;
-        JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-        for (Object arrayObj : jsonArray) {
-            JSONObject activites = (JSONObject) arrayObj;
-            if (LISTE_CATEGORIES_MIN_17H.contains((String) activites.get("categorie"))
-                    && AnalyseurJson.validerDate((String)activites.get("date"),DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO) ) {
-                nbrHeures += AnalyseurJson.validerHeureMax((int)activites.get("heures"),MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+        if (AnalyseurJson.validerActiviteExistent()) {
+            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
+            for (Object arrayObj : jsonArray) {
+                JSONObject activites = (JSONObject) arrayObj;
+                if (activites.get("categorie") != null && LISTE_CATEGORIES_MIN_17H.contains((String) activites.get("categorie"))
+                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
+                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
+                }
             }
         }
         return nbrHeures;

@@ -1,3 +1,10 @@
+/**
+ * Cette classe fait la manipulation d'un fichier JSON en suivant les exigences du projet Sprint 1 et quelques exigences
+ * du Sprint 2 du cours INF2050.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 13 novembre 2022
+ */
+
 import net.sf.json.JSONException;
 
 import java.io.FileNotFoundException;
@@ -24,10 +31,9 @@ public class Executable {
                     fichier.sauvegarder(archi.creationDeFichierDeSortieArch(), args[1]);
                 } else {
                     fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide(),args[1]);
-                    throw new JSONException();
                 }
             } catch (FileNotFoundException e) {
-                System.err.print("Erreur : chemin invalide ou fichier JSON mal formé ...!");
+                System.err.print("Erreur : chemin invalide ...!");
                 System.exit(-1);
             } catch (IOException e) {
                 System.err.print("Erreur d'entrée/sortie ...!");
