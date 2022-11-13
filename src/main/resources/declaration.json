@@ -1,0 +1,85 @@
+{
+  "ordre" : "géologues",
+  "numero_de_permis": "S0001",
+  "cycle": "2019-2022",
+  "activites": [
+    {
+      "description": "presentation sur la déontologie",
+      "categorie": "présentation",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine",
+      "categorie": "visite",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "cours pour le magazine Architecture moderne",
+      "categorie": "cours",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "Rédaction pour le magazine Architecture moderne",
+      "categorie": "cours",
+      "heures": 7,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "cours à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "cours",
+      "heures": 13,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "redaction d'établissements architecturaux",
+      "categorie": "rédaction professionnelle",
+      "heures": 14,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "projet de recherche",
+      "heures": 1,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "projet de recherche",
+      "heures": 3,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "projet de recherche",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "categorie": "groupe de discussion",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "atelier pour le magazine Architecture moderne",
+      "categorie": "cours",
+      "heures": 10,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "atelier pour le magazine Architecture moderne",
+      "categorie": "conférence",
+      "heures": 12,
+      "date": "2020-06-02"
+    },
+    {
+      "description": "colloque pour le magazine Architecture moderne",
+      "categorie": "colloque",
+      "heures": 4,
+      "date": "2020-06-02"
+    }
+  ]
+}
