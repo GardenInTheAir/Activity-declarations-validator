@@ -74,6 +74,7 @@ public class Architecte {
 
     }
 
+
     /**
      *  cette methode verifie et affiche si la formation est complet.
      * @return estComplet: true si le cycle est completee sinon false
@@ -86,14 +87,17 @@ public class Architecte {
 
         if (validerFormatEtExigence()) {
             if (cycle.equals(LISTE_CYCLE.get(2))) {
-                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES))
-                        && AnalyseurJson.validerHeuresCycleArchi(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
+                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH,
+                        AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES))
+                             && AnalyseurJson.validerHeuresCycleArchi(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
             } else if (cycle.equals(LISTE_CYCLE.get(0))) {
-                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE))
+                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH,
+                        AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE))
                         && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE);
             } else if (cycle.equals(LISTE_CYCLE.get(1))) {
-                estComplet = AnalyseurJson.statusComplet(cycle,HEURE_CYCLE_MIN_ARCH, AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX))
-                        && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
+                estComplet = AnalyseurJson.statusComplet(cycle,HEURE_CYCLE_MIN_ARCH,
+                             AnalyseurJson.calculerHeuresCycle( DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX))
+                            && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
 
             }
         }
@@ -126,8 +130,7 @@ public class Architecte {
         String cycle = recupererCycle();
         ArrayList<Object> jsonObjet = new ArrayList<>();
         if (validerFormatEtExigence()) {
-            if (!(AnalyseurJson.validerCycle(LISTE_CYCLE.get(0)) || AnalyseurJson.validerCycle(LISTE_CYCLE.get(1))
-                    || AnalyseurJson.validerCycle(LISTE_CYCLE.get(2))) ) {
+            if (!LISTE_CYCLE.contains(cycle) ) {
                 jsonObjet.add (msgErreurCycleArchInvalide());
             } else {
                 if (cycle.equals(LISTE_CYCLE.get(0))) {
