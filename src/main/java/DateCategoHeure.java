@@ -4,7 +4,7 @@
  *
  *
  */
-public class DateCategoHeure < T1,T2,T3>{
+public class DateCategoHeure< T1,T2,T3>{
 
       private T1 date;
       private T2 categorie;
@@ -16,7 +16,7 @@ public class DateCategoHeure < T1,T2,T3>{
      * @param date est une duree de note.
      * @param heure est une lettre representant le numero de note.
      */
-    public DateCategoHeure(T1 date,T2 categorie ,T3 heure ) {
+    public DateCategoHeure(T1 date, T2 categorie , T3 heure ) {
         this.date = date;
         this.heure = heure;
         this.categorie  = categorie;

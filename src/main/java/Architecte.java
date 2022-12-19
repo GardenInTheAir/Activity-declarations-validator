@@ -17,15 +17,17 @@ public class Architecte {
 
 // ---------------------------     Les constantes  --------------------------
 
-    public static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
+    public static final SimpleDateFormat DATE_FORMAT = new SimpleDateFormat("yyyy-MM-dd");
     public static final int HEURE_CYCLE_MIN_ARCH = 42 ;
-    public final String PREMIER_CYCLE_ARCHITECTE = "2016-2018";
-    public final String DEUXIEME_CYCLE_ARCHITECTE = "2018-2020";
-    public final Date DATE_AVANT_ARCH_DEUX = dateFormat.parse("2018-03-31");
-    public final Date DATE_APRES_ARCH_DEUX = dateFormat.parse("2020-04-02");
-    public final Date DATE_AVANT_ARCH_PRE = dateFormat.parse("2016-03-31");
-    public final Date DATE_APRES_ARCH_PRE = dateFormat.parse("2018-07-02");
-    public static final ArrayList<String> LISTE_CYCLE = new ArrayList<> (List.of( "2016-2018","2018-2020","2021-2023"));
+
+    public final Date DATE_AVANT_ARCH_DEUX = DATE_FORMAT.parse("2018-03-31");
+    public final Date DATE_APRES_ARCH_DEUX = DATE_FORMAT.parse("2020-04-02");
+
+    public final Date DATE_AVANT_ARCH_PRE = DATE_FORMAT.parse("2016-03-31");
+
+    public final Date DATE_APRES_ARCH_PRE = DATE_FORMAT.parse("2018-07-02");
+
+    public static final ArrayList<String> LISTE_CYCLE = new ArrayList<> (List.of("2016-2018","2018-2020","2021-2023"));
 
 
 
@@ -37,6 +39,22 @@ public class Architecte {
     public Architecte() throws ParseException {
 
     }
+    //--------------calcul--------------------------------------
+
+    public static int calculeTotaleCycleArch(){
+        return AnalyseurJson.calculerNbrHrsLecturDirigee() + AnalyseurJson.calculerNbrHrsCours() + AnalyseurJson.validerHeuresTransfere()
+                + AnalyseurJson.calculerNbrHrsColloque() + AnalyseurJson.calculerNbrHrsConference() +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsPresentation(),23) +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsRedactionProfessionnelle(),17) +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsProjetDeRecherche(), 23) +
+                AnalyseurJson.calculerNbrHrsAtelier() + AnalyseurJson.calculerNbrHrsSeminaire ()
+                + AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsGroupeDeDiscussion(),17);
+
+    }
+
+
+
+    // ----------------------------  Les methodes de validations   --------------------------------
 
     /**
      * Cette methode recupere la valeur de champ "cycle" de fichier d'entree.
@@ -44,10 +62,10 @@ public class Architecte {
      */
     public static String recupererCycle () {
         String cycle = "";
-        if (AnalyseurJson.validerCycleExistent() && AnalyseurJson.jsonObj.get("cycle") != null
-                && (!AnalyseurJson.jsonObj.getString("cycle").isEmpty())) {
+        if ( AnalyseurJson. validerChampGeneralExiste("cycle") && AnalyseurJson.getJsonObj().get("cycle") != null
+                && (!AnalyseurJson.getJsonObj().getString("cycle").isEmpty())) {
             for (String cycleListe : LISTE_CYCLE) {
-                if (cycleListe.equals(AnalyseurJson.jsonObj.get("cycle"))) {
+                if (cycleListe.equals(AnalyseurJson.getJsonObj().get("cycle"))) {
                     cycle = cycleListe;
                 }
             }
@@ -56,19 +74,22 @@ public class Architecte {
 
     }
 
- // ----------------------------  Les methodes de validations   --------------------------------
+    public static boolean validernumPermisArch(){
+        return AnalyseurJson.validerNumero_De_Permis("[AT][0-9]{4}");
+    }
+
 
     /**
      * Cette methode verifie si le fichier d'entre respecte le format exige.
      * @return formatValide: true si le format respecte les exigences, false sinon.
      */
-    public static boolean validerFormatEtExigence () {
+    public static boolean validerFormatEtExigence() {
         boolean formatValide = false;
-        if (AnalyseurJson.validerChampHeuresTrans())
-            if (AnalyseurJson.validerDescriptionActivites() && AnalyseurJson.validerNumero_De_Permis()
-                    && AnalyseurJson.validerTouteHeuresActivites() && AnalyseurJson.validerOrdre()
-                    && AnalyseurJson.validerActiviteExistent() && AnalyseurJson.validerCycleExistent()
-                    && AnalyseurJson.validerNumDePermisExist() )
+        if (AnalyseurJson. validerChampGeneralExiste("heures_transferees_du_cycle_precedent"))
+            if (AnalyseurJson.validerDescriptionActivites() && validernumPermisArch()
+                    && AnalyseurJson.validerTouteHeuresActivites()
+
+                    && AnalyseurJson. validerChampGeneralExiste("numero_de_permis"))// && AnalyseurJson.toutChampExiste())
                 formatValide = true;
         return formatValide;
 
@@ -78,34 +99,23 @@ public class Architecte {
     /**
      *  cette methode verifie et affiche si la formation est complet.
      * @return estComplet: true si le cycle est completee sinon false
-     * @throws ParseException
      */
-    public  boolean statusCompletArch () throws ParseException{
+    public boolean statusCompletArch() {
 
         boolean estComplet = false;
         String cycle = recupererCycle();
 
         if (validerFormatEtExigence()) {
-            if (cycle.equals(LISTE_CYCLE.get(2))) {
-                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH,
-                        AnalyseurJson.calculerHeuresCycle(AnalyseurJson.DATE_AVANT, AnalyseurJson.DATE_APRES))
-                             && AnalyseurJson.validerHeuresCycleArchi(AnalyseurJson.DATE_AVANT,AnalyseurJson.DATE_APRES);
-            } else if (cycle.equals(LISTE_CYCLE.get(0))) {
-                estComplet = AnalyseurJson.statusComplet(cycle, HEURE_CYCLE_MIN_ARCH,
-                        AnalyseurJson.calculerHeuresCycle(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE))
-                        && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_PRE,DATE_APRES_ARCH_PRE);
-            } else if (cycle.equals(LISTE_CYCLE.get(1))) {
-                estComplet = AnalyseurJson.statusComplet(cycle,HEURE_CYCLE_MIN_ARCH,
-                             AnalyseurJson.calculerHeuresCycle( DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX))
-                            && AnalyseurJson.validerHeuresCycleArchi(DATE_AVANT_ARCH_DEUX,DATE_APRES_ARCH_DEUX);
 
-            }
+            estComplet = AnalyseurJson.statusComplet(cycle,HEURE_CYCLE_MIN_ARCH,calculeTotaleCycleArch())
+                    && AnalyseurJson.validerHeuresCycleArchi();
+
         }
         return estComplet;
 
     }
 
- // --------------------------    Les methodes de messages d'erreurs   --------------------------------
+    // --------------------------    Les methodes de messages d'erreurs   --------------------------------
 
     /**
      * Cette methode retourne un message d'erreur si le cycle n'est pas valide
@@ -126,7 +136,7 @@ public class Architecte {
      * @return jsonObject la liste des message d'erreurs:
      * @throws ParseException
      */
-    public  ArrayList<Object> msgErreurs () throws  ParseException{
+    public  ArrayList<Object> msgErreurs() throws  ParseException{
         String cycle = recupererCycle();
         ArrayList<Object> jsonObjet = new ArrayList<>();
         if (validerFormatEtExigence()) {
@@ -147,7 +157,7 @@ public class Architecte {
         return jsonObjet ;
     }
 
- // -----------------------------  Methode de creation de fichier de sortie  --------------------------
+    // -----------------------------  Methode de creation de fichier de sortie  --------------------------
     /**
      * Cette methode cree un nouveaux fichier json
      * @return fichierSortie: un nouveau fichier json

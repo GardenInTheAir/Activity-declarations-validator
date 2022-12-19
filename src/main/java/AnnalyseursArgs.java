@@ -5,14 +5,16 @@
  * @date : 9 octobre 2022
  */
 public class AnnalyseursArgs {
-    public static boolean estValide(String[] args) {
+    public static boolean estValide(String[] args)  {
         boolean argumentValide = true ;
-        if (args.length != 2) {
+        if(args.length > 2 ){
             argumentValide = false;
             System.err.print("Erreur verifier si le nombre des argument est exactement 2....");
-            System.exit(-1);
+
         }
         return argumentValide;
     }
 
+
 }
+
