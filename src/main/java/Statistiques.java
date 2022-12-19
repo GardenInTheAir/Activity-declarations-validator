@@ -67,11 +67,16 @@ public class Statistiques {
      */
     public int nbrDeclarationIncompOuInvalide() {
         int nbrTotDecIncompletesOuInvalides = 0;
-        if(!objArchitecte.validerFormatEtExigence() || !AnalyseurJson.validerFormatEtExigencePsychoGeo()){
+        if((AnalyseurJson.recupererOrdre().equals("architectes") &&!objArchitecte.validerFormatEtExigence())
+                || (AnalyseurJson.recupererOrdre().equals("Géologues") || AnalyseurJson.recupererOrdre().equals("psychologue")
+                || AnalyseurJson.recupererOrdre().equals("podiatre")) &&
+                !AnalyseurJson.validerFormatEtExigencePsychoGeo()){
             nbrTotDecIncompletesOuInvalides++ ;
 
-        }else if ( !objArchitecte.statusCompletArch() || !objGeologue.statusCompletGeo() || !objPsycologue.statusCompletPsycho ()
-                     || !Podiatre.statusCompletPod ()){
+        }else if ((AnalyseurJson.recupererOrdre().equals("architectes") && !objArchitecte.statusCompletArch())
+                || (AnalyseurJson.recupererOrdre().equals("Géologues") &&!objGeologue.statusCompletGeo())
+                || (AnalyseurJson.recupererOrdre().equals("psychologue") &&!objPsycologue.statusCompletPsycho())
+                || (AnalyseurJson.recupererOrdre().equals("podiatre") &&!Podiatre.statusCompletPod ())) {
             nbrTotDecIncompletesOuInvalides++ ;
 
         }
