@@ -90,11 +90,11 @@ class ArchitecteTest {
         });
 
     }
-    @Test
-    public void validerFormatEtExigence (){
-        Assertions.assertTrue(architecte.validerFormatEtExigence ());
-
-    }
+//    @Test
+//    public void validerFormatEtExigence (){
+//        Assertions.assertTrue(architecte.validerFormatEtExigence ());
+//
+//    }
 
     @Test
     void creationDeFichierDeSortieArch() {
@@ -109,4 +109,35 @@ class ArchitecteTest {
         assertThrows(NullPointerException.class,
                 () -> architecte.creationDeFichierDeSortieArch());
     }
+
+    @Test
+    void validernumPermis() {
+        Assertions.assertTrue(architecte.validernumPermis());
+    }
+
+    @Test
+    void validerCycleArchi() {
+        Assertions.assertTrue(architecte.validerCycleArchi());
+    }
+
+    @Test
+    void validerDate() throws ParseException {
+        Assertions.assertTrue(architecte.validerDate());
+    }
+
+    @Test
+    void validerExigencesDeFormatArchi() throws ParseException {
+        Assertions.assertTrue(architecte.validerExigencesDeFormatArchi());
+    }
+
+    @Test
+    void calculeTotaleCycleArch() {
+        Assertions.assertEquals(0,architecte.calculeTotaleCycleArch());
+    }
+
+
+//    @Test
+//    void calculeTotaleCycle() {
+//        Assertions.assertEquals(0,architecte.calculeTotaleCycle());
+//    }
 }

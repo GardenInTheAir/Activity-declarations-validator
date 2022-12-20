@@ -1,85 +1,114 @@
 {
-  "ordre" : "géologues",
-  "numero_de_permis": "S0001",
-  "cycle": "2019-2022",
+  "ordre": "Architectes",
+  "numero_de_permis": "A0253",
+  "cycle": "2021-2023",
+  "nom": "kabbou",
+  "prenom":"fatima",
+  "sexe": 0,
+  "heures_transferees_du_cycle_precedent":1,
   "activites": [
+
     {
-      "description": "presentation sur la déontologie",
+      "description": "Cours sur la déontologie2",
       "categorie": "présentation",
       "heures": 10,
-      "date": "2020-06-02"
+      "date": "2022-04-04"
     },
     {
-      "description": "Séminaire sur l'architecture contemporaine",
-      "categorie": "visite",
+      "description": "Cours sur la déontologie2",
+      "categorie": "présentation",
       "heures": 10,
-      "date": "2020-06-02"
+      "date": "2023-01-04"
     },
     {
-      "description": "cours pour le magazine Architecture moderne",
-      "categorie": "cours",
+      "description": "Cours sur la déontologie2",
+      "categorie": "présentation",
       "heures": 10,
-      "date": "2020-06-02"
+      "date": "2023-01-02"
     },
     {
-      "description": "Rédaction pour le magazine Architecture moderne",
+      "description": "Cours sur la déontologie2",
+      "categorie": "présentation",
+      "heures": 10,
+      "date": "2022-04-05"
+    },
+    {
+      "description": "Cours sur la déontologie2",
+      "categorie": "atelier",
+      "heures": 1,
+      "date": "2022-04-06"
+    },
+    {
+      "description": "Cours sur la déontologie2",
       "categorie": "cours",
-      "heures": 7,
-      "date": "2020-06-02"
+      "heures": 4,
+      "date": "2022-04-07"
     },
     {
-      "description": "cours à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "cours",
-      "heures": 13,
-      "date": "2020-06-02"
+      "description": "Cours sur la déontologie2",
+      "categorie": "colloque",
+      "heures": 1,
+      "date": "2022-04-08"
     },
     {
-      "description": "redaction d'établissements architecturaux",
+      "description": "Séminaire sur l'architecture contemporaine2",
       "categorie": "rédaction professionnelle",
-      "heures": 14,
-      "date": "2020-06-02"
+      "heures": 1,
+      "date": "2022-04-09"
     },
     {
-      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
+      "description": "Séminaire sur l'architecture contemporaine3",
+      "categorie": "séminaire",
+      "heures": 1,
+      "date": "2022-04-10"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine3",
+      "categorie": "séminaire",
+      "heures": 1,
+      "date": "2022-04-11"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine3",
+      "categorie": "conférence",
+      "heures": 1,
+      "date": "2022-04-12"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine3",
+      "categorie": "lecture dirigée",
+      "heures": 1,
+      "date": "2022-04-13"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine4",
+      "categorie": "cours",
+      "heures": 1,
+      "date": "2022-04-14"
+    },
+    {
+      "description": "Séminaire sur l'architecture contemporaine5",
       "categorie": "projet de recherche",
       "heures": 1,
-      "date": "2020-06-02"
+      "date": "2022-04-15"
     },
     {
-      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "projet de recherche",
-      "heures": 3,
-      "date": "2020-06-02"
-    },
-    {
-      "description": "projet à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "projet de recherche",
-      "heures": 10,
-      "date": "2020-06-02"
+      "description": "projet d'equipe INF2050 projet d'equipe INF2050",
+      "categorie": "groupe de discussion",
+      "heures": 1,
+      "date": "2022-04-16"
     },
     {
       "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
-      "categorie": "groupe de discussion",
-      "heures": 10,
-      "date": "2020-06-02"
-    },
-    {
-      "description": "atelier pour le magazine Architecture moderne",
       "categorie": "cours",
-      "heures": 10,
-      "date": "2020-06-02"
+      "heures": 1,
+      "date": "2022-04-17"
     },
     {
-      "description": "atelier pour le magazine Architecture moderne",
-      "categorie": "conférence",
-      "heures": 12,
-      "date": "2020-06-02"
-    },
-    {
-      "description": "colloque pour le magazine Architecture moderne",
+      "description": "Participation à un groupe de discussion sur le partage des projets architecturaux de plus de 20 ans",
       "categorie": "colloque",
-      "heures": 4,
-      "date": "2020-06-02"
+      "heures": 1,
+      "date": "2022-04-18"
     }
   ]
 }

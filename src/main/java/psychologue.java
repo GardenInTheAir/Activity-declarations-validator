@@ -1,10 +1,3 @@
-/**
- * Cette classe fait la manipulation d'un fichier JSON si l'ordre à traiter est psychologues en suivant les exigences
- * du projet Sprint 2 et quelque exigences du sprint 1 du cours INF2050.
- * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
- * @date : 13 novembre 2022
- */
-
 import net.sf.json.JSONArray;
 import net.sf.json.JSONObject;
 
@@ -13,8 +6,6 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-
-
 
 public class Psychologue {
     private static final SimpleDateFormat dateFormat = new SimpleDateFormat("yyyy-MM-dd");
@@ -45,79 +36,36 @@ public class Psychologue {
 
     // ------------------------ Methodes de calcul -------------------------- //
 
-    /**
-     * Cette methode calcule le nombre d'heures realise dans la categorie cours.
-     * @return le nombre total d'heures realise.
-     * @throws ParseException leve si le parsing au niveau de la methode validerDate echoue.
-     */
-    public int calculerHeuresCours() throws ParseException {
-        int nbrHeures = 0;
-        if (AnalyseurJson.validerActiviteExistent()) {
-            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-            for (Object arrayObj : jsonArray) {
-                JSONObject activites = (JSONObject) arrayObj;
-                if (activites.get("categorie") != null && activites.get("categorie").equals("cours")
-                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
-                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
-                }
-            }
-        }
-        return nbrHeures;
+    public boolean validernumPermis(){
+        return AnalyseurJson.validerNumero_De_Permis("[0-9]{5}[-][0-9]{2}");
     }
-
-    /**
-     * Cette methode calcule le nombre d'heures realise dans la categorie conference.
-     * @return le nombre total d'heures realise.
-     * @throws ParseException leve si le parsing au niveau de la methode validerDate echoue.
-     */
-    public int calculerHeuresConferences() throws ParseException {
-        int nbrHeures = 0;
-        if (AnalyseurJson.validerActiviteExistent()) {
-            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-            for (Object arrayObj : jsonArray) {
-                JSONObject activites = (JSONObject) arrayObj;
-                if (activites.get("categorie") != null && activites.get("categorie").equals("conférence")
-                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
-                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
-                }
-            }
-        }
-        return nbrHeures;
+    public boolean validerExigencesPsy() throws ParseException {
+        return (!AnalyseurJson.validerChampGeneralExiste("heures_transferees_du_cycle_precedent"))
+                && AnalyseurJson.validerFormatEtExigence() && validernumPermis()
+                && AnalyseurJson.validerCycle(CYCLE)
+                && AnalyseurJson.validerTouteDate (DATE_AVANT_PSYCHO , DATE_APRES_PSYCHO );
     }
-
-    /**
-     * Cette methode calcule le nombre d'heures realise dans les categories de la liste LISTE_CATEGORIES_MIN_17H.
-     * @return nombre total d'heures realise.
-     * @throws ParseException leve si le parsing au niveau de la methode validerDate echoue.
-     */
-    public int calculerHeuresCategoriesMin17h () throws ParseException {
-        int nbrHeures = 0;
-        if (AnalyseurJson.validerActiviteExistent()) {
-            JSONArray jsonArray = (JSONArray) AnalyseurJson.jsonObj.get("activites");
-            for (Object arrayObj : jsonArray) {
-                JSONObject activites = (JSONObject) arrayObj;
-                if (activites.get("categorie") != null && LISTE_CATEGORIES_MIN_17H.contains((String) activites.get("categorie"))
-                        && AnalyseurJson.validerDate((String) activites.get("date"), DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO)) {
-                    nbrHeures += AnalyseurJson.validerHeureMax((int) activites.get("heures"), MAX_HEURES_PAR_ACTIVITE_PAR_JOUR);
-                }
-            }
-        }
-        return nbrHeures;
-    }
-
     /**
      * Cette methode calcule le nombre d'heures cumule durant le cycle en question.
      * @return le nombre total d'heures cumulees.
      * @throws ParseException leve si le parsing au niveau des methodes calculerHeuresCours ou calculerHeuresCategoriesMin17h
      *      ou calculerHeuresActivitesSecondaires.
      */
-    public int calculerTotalHeuresCycle () throws ParseException {
-        return calculerHeuresCours() + calculerHeuresCategoriesMin17h()
-                + AnalyseurJson.validerHeureMax(calculerHeuresConferences(),MAX_HEURES_CONFERENCE)
-                + AnalyseurJson.calculerHeuresPresentation(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
-                + AnalyseurJson.calculerHeuresRedactionProf(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
-                + AnalyseurJson.calculerHeuresProjetDeRech(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO)
-                + AnalyseurJson.calculerHeuresGroupeDeDiscussion(DATE_AVANT_PSYCHO,DATE_APRES_PSYCHO);
+    public int calculerTotalHeuresCyclePsy() {
+        return AnalyseurJson.calculerNbrHrsLecturDirigee() + AnalyseurJson.calculerNbrHrsCours()
+                + AnalyseurJson.calculerNbrHrsColloque() + AnalyseurJson.calculerNbrHrsAtelier() +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsConference(),15) +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsPresentation(),23) +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsRedactionProfessionnelle(),17) +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsProjetDeRecherche(), 23) +
+                AnalyseurJson.calculerNbrHrsSeminaire ()
+                + AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsGroupeDeDiscussion(),17);
+    }
+    public int calculeHeurMin17(){
+        return AnalyseurJson.calculerNbrHrsLecturDirigee() + AnalyseurJson.calculerNbrHrsCours()
+                + AnalyseurJson.calculerNbrHrsColloque() + AnalyseurJson.calculerNbrHrsAtelier() +
+                AnalyseurJson.calculerNbrHrsSeminaire () +
+                AnalyseurJson.validerHeureMax(AnalyseurJson.calculerNbrHrsConference(),15);
     }
 
     // ---------------------- Methodes de validation ------------------------ //
@@ -128,7 +76,7 @@ public class Psychologue {
      * @throws ParseException leve si le parsing echoue au niveau de la methode calculerHeuresCours.
      */
     public boolean verifierMinHeuresCours () throws ParseException {
-        return AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCours(),MIN_HEURES_COURS);
+        return AnalyseurJson.validerHeureMinAtteinte(AnalyseurJson.calculerNbrHrsCours(),MIN_HEURES_COURS);
     }
 
     /**
@@ -137,17 +85,17 @@ public class Psychologue {
      * @return true si le minimum est atteint, false sinon.
      * @throws ParseException leve si le parsing echoue au niveau de la methode calculerHeuresCategoriesMin17h.
      */
-    public boolean verifierMinHeuresCategories17h () throws ParseException {
-        return AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCategoriesMin17h(),AnalyseurJson.HEURE_GRP_DISC_REDA_PROF_MAX);
+    public boolean verifierMinHeuresCategories17h () {
+        return AnalyseurJson.validerHeureMinAtteinte(calculeHeurMin17(),17);
     }
 
     /**
      * Cette methode verifie si le nombre minimum d'heures pour le cycle en question est atteint.
      * @return true si le minimum est atteint, false sinon.
-     * @throws ParseException leve si le parsing echoue au niveau de la methode calculerTotalHeuresCycle.
+     * @throws ParseException leve si le parsing echoue au niveau de la methode calculerTotalHeuresCyclePsy.
      */
-    public boolean verifierMinHeuresCycle () throws ParseException {
-        return AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE);
+    public boolean verifierMinHeuresCycle (){
+        return AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCyclePsy(),MIN_HEURES_CYCLE);
     }
 
 
@@ -157,9 +105,9 @@ public class Psychologue {
      * @throws ParseException leve si le parsing echoue au niveau de la methode verifierMinHeuresCycle.
      */
     public boolean statusCompletPsycho () throws ParseException {
-        return AnalyseurJson.validerFormatEtExigencePsychoGeo()
-                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCycle()
-                && verifierMinHeuresCours() && verifierMinHeuresCategories17h();
+        return validerExigencesPsy() && verifierMinHeuresCycle()
+                && AnalyseurJson.validerCycle(CYCLE) && verifierMinHeuresCours()
+                && verifierMinHeuresCategories17h();
     }
 
     // -------------------------- Messages erreurs -------------------------- //
@@ -170,8 +118,8 @@ public class Psychologue {
      * @throws ParseException leve si le parsing echoue au niveau de la methode calculerHeuresCours.
      */
     public void msgErreurMinHeuresCours () throws ParseException {
-        if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCours(),MIN_HEURES_COURS)) {
-            msgErreurs.add("Le nombre d'heures déclarees dans la categorie cours est de " + calculerHeuresCours()
+        if (!verifierMinHeuresCours ()) {
+            msgErreurs.add("Le nombre d'heures déclarees dans la categorie cours est de " +AnalyseurJson.calculerNbrHrsCours()
                     + ". Il faut avoir au moins 25 heures dans cette categorie.");
         }
     }
@@ -183,18 +131,18 @@ public class Psychologue {
      * @throws ParseException leve si le parsing echoue au niveau de la methode calculerHeuresCategoriesMin17h.
      */
     public void msgErreurMinHeuresCategories17h () throws ParseException {
-        if (!AnalyseurJson.validerHeureMinAtteinte(calculerHeuresCategoriesMin17h(),AnalyseurJson.HEURE_GRP_DISC_REDA_PROF_MAX)) {
+        if (!verifierMinHeuresCategories17h ()) {
             msgErreurs.add("Le nombre d'heures déclarees dans les categories " + LISTE_CATEGORIES_MIN_17H + " ont un total de "
-                    + calculerHeuresCategoriesMin17h() + " heures. Il faut avoir au moins 17 heures.");
+                    + calculeHeurMin17() + " heures. Il faut avoir au moins 17 heures.");
         }
     }
 
     /**
      * Cette methode ajoute un message d'erreur a la liste msgErreurs si le minimum d'heures pour le cycle n'est pas atteint.
-     * @throws ParseException leve si le parsing echoue au niveau de la methode calculerTotalHeuresCycle.
+     * @throws ParseException leve si le parsing echoue au niveau de la methode calculerTotalHeuresCyclePsy.
      */
     public void msgErreurMinHeuresCycle () throws ParseException {
-        if (!AnalyseurJson.validerHeureMinAtteinte(calculerTotalHeuresCycle(),MIN_HEURES_CYCLE)) {
+        if (!verifierMinHeuresCycle ()) {
             msgErreurs.add(MSG_HEURES_CYCLE_NON_ATTEINTES);
         }
     }
@@ -225,8 +173,8 @@ public class Psychologue {
             msgErreurs.addAll(AnalyseurJson.extraireDate(DATE_AVANT_PSYCHO, DATE_APRES_PSYCHO));
         if (!AnalyseurJson.msgErreurActivitesNonReconnues(AnalyseurJson.CATEGORIES).isEmpty())
             msgErreurs.addAll(AnalyseurJson.msgErreurActivitesNonReconnues(AnalyseurJson.CATEGORIES));
-        if (AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()) != null)
-            msgErreurs.add(AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE,calculerTotalHeuresCycle()));
+        if (AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE, calculerTotalHeuresCyclePsy()) != null)
+            msgErreurs.add(AnalyseurJson.msgErreurHeuresManquantes(CYCLE,MIN_HEURES_CYCLE, calculerTotalHeuresCyclePsy()));
     }
 
     /**
@@ -235,7 +183,7 @@ public class Psychologue {
      * @throws ParseException leve si le parsing echoue au niveau d'une ou de plusieurs methodes parmi celles appellees.
      */
     public ArrayList<Object> msgErreurGlobal () throws ParseException {
-        if (!AnalyseurJson.validerFormatEtExigencePsychoGeo()) {
+        if (!AnalyseurJson.validerFormatEtExigence()) {
             msgErreurs.add(MSG_FORMAT_INVALIDE);
         } else if (!AnalyseurJson.validerCycle(CYCLE)) {
             msgErreurs.add(MSG_CYCLE_INVALIDE);
