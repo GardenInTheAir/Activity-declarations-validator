@@ -140,13 +140,19 @@ public class Statistiques {
      * cette methode calcule le nombre total des activites dans les declarations valide
      * @return
      */
-    public int nbrTotActivitesDansDecValide(){
+    public int nbrTotActivitesDansDecValide() throws ParseException {
         int  nbrTotActivitesDansDec = 0 ;
-
-        for( DateCategoHeure element : AnalyseurJson.categoPrise() ) {
-            if ((int)element.getHeure() != 0){
-                nbrTotActivitesDansDec ++;
+            if ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") && objArchitecte.validerExigencesDeFormatArchi())
+                    || ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") &&  objGeologue.validerExigencesGeo() )
+                    || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && objPsycologue.validerExigencesPsy())
+                    || AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && objPodiatre.validerExigencespPod())
+            ){
+            for( DateCategoHeure element : AnalyseurJson.categoPrise() ) {
+                if ((int)element.getHeure() != 0){
+                    nbrTotActivitesDansDec ++;
+                }
             }
+
         }
 
 
@@ -158,12 +164,18 @@ public class Statistiques {
      * @param categorie
      * @return
      */
-    public  int nbrTotActivitesParCateg (String categorie){
+    public  int nbrTotActivitesParCateg (String categorie) throws ParseException {
         int nbrTotActivitesParCateg = 0;
+        if ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") && objArchitecte.validerExigencesDeFormatArchi())
+                || ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") &&  objGeologue.validerExigencesGeo() )
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && objPsycologue.validerExigencesPsy())
+                || AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && objPodiatre.validerExigencespPod())
+        ) {
 
-        for (DateCategoHeure element : AnalyseurJson.categoPrise()) {
-            if (element.getCategorie().equals(categorie) && (int) element.getHeure() != 0) {
-                nbrTotActivitesParCateg++;
+            for (DateCategoHeure element : AnalyseurJson.categoPrise()) {
+                if (element.getCategorie().equals(categorie) && (int) element.getHeure() != 0) {
+                    nbrTotActivitesParCateg++;
+                }
             }
         }
 
