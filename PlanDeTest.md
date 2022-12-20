@@ -18,7 +18,7 @@
 | EF - 001                              | ST -001                               | Tester la création du fichier de sortie avec les messages attendues.                                                              | 1                    | 
 | EF - 002                              | ST -002                               | Tester la création du fichier de sortie avec  les messages d'erreurs attendues si le format n'est pas valide                      | 45                   |
 | EF - 003                              | ST -003                               | Tester la création du fichier de sortie sans messages d'erreur si le nombre minimal d'heur a été atténué et le max s'est dépassé. | 7                    |
-| EF - 004                              | ST -004                               | Tester la création du fichier de sortie avec message d'erreur si le nombre minimal n'été pas atténué .     |                      | 11
+| EF - 004                              | ST -004                               | Tester la création du fichier de sortie avec message d'erreur si le nombre minimal n'été pas atténué . | 11
 | EF - 005                              | ST -005                               | Tester la création du fichier de sortie avec un message d'erreur si le nombre maximal d'heur dans une journné a été pas dépassé.  | 1                    |
 
 
