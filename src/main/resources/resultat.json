@@ -1,0 +1,7 @@
+{
+  "complet": false,
+  "erreurs":   [
+    "Le nombre d'heures déclarées dans les categories [cours, atelier, séminaire, colloque, conférence, lecture dirigée] est de 14. Il faut avoir au moins 17 heures dans ces catégories.",
+    "Il manque 2 heures de formation pour compléter le cycle."
+  ]
+}

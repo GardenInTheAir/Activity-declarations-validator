@@ -22,7 +22,7 @@ class ArchitecteTest {
     AnalyseurJson fichier;
     Architecte architecte;
 
-    ArchitecteTest() throws ParseException {
+    ArchitecteTest() {
     }
 
     @BeforeEach
@@ -66,17 +66,6 @@ class ArchitecteTest {
     }
 
     @Test
-    void msgErreurCycleArchInvalide() {
-        String message1 = "";
-        String message3 = null;
-        String message2 = "Cycle non valide.";
-
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-
-    }
-    @Test
     void msgErreurs1()  {
         assertThrows(NullPointerException.class,
                 () -> architecte.msgErreurs());
@@ -88,11 +77,6 @@ class ArchitecteTest {
             architecte.msgErreurs();
             System.out.println(architecte.msgErreurs());
         });
-
-    }
-    @Test
-    public void validerFormatEtExigence (){
-        Assertions.assertTrue(architecte.validerFormatEtExigence ());
 
     }
 
@@ -108,5 +92,30 @@ class ArchitecteTest {
         });
         assertThrows(NullPointerException.class,
                 () -> architecte.creationDeFichierDeSortieArch());
+    }
+
+    @Test
+    void validernumPermis() {
+        Assertions.assertTrue(architecte.validernumPermis());
+    }
+
+    @Test
+    void validerCycleArchi() {
+        Assertions.assertTrue(architecte.validerCycleArchi());
+    }
+
+    @Test
+    void validerDate() throws ParseException {
+        Assertions.assertTrue(architecte.validerDate());
+    }
+
+    @Test
+    void validerExigencesDeFormatArchi() throws ParseException {
+        Assertions.assertTrue(architecte.validerExigencesDeFormatArchi());
+    }
+
+    @Test
+    void calculeTotaleCycleArch() {
+        Assertions.assertEquals(0,architecte.calculeTotaleCycleArch());
     }
 }
