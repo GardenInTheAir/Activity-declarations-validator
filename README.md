@@ -50,6 +50,8 @@ Pour que ce logiciel fonctionne bien il faut :
 5. Installer les fichiers ArchitecteTest.java, AnalyseurJsonTest.java, GeologueTest.java et PsycologueTest.java dans src/test/java .
 6. Compiler et exécuter.
 
+Pour voir les statistiques, il faut enlever les deux argument et les remplacer par soit -S pour afficher les statistiques a la console, ou bien -SR pour réinitialisr les statistiques a 0.
+
 ## Support
 
 abdou.nour@courrier.uqam.ca
