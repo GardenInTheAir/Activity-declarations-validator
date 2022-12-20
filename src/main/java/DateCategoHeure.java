@@ -1,3 +1,8 @@
+/**
+ * Cette classe de type générique qui sera utilisé pour stocker les catégories avec leurs heures et dates corespondante.
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 20 decembre 2022
+ */
 
 public class DateCategoHeure < T1,T2,T3>{
     private T1 date;

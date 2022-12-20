@@ -68,17 +68,17 @@ public class Statistiques {
      */
     public int nbrDeclarationIncompOuInvalide() throws ParseException {
         int nbrTotDecIncompletesOuInvalides = 0;
-        if((AnalyseurJson.recupererOrdre().equals("architectes") &&!objArchitecte.validerExigencesDeFormatArchi())
-                || ((AnalyseurJson.recupererOrdre().equals("Géologues") && !objGeologue.validerExigencesGeo() )
-                || (AnalyseurJson.recupererOrdre().equals("psychologue") && !objPsycologue.validerExigencesPsy())
-                || AnalyseurJson.recupererOrdre().equals("podiatre") && !objPodiatre.validerExigencespPod())
-                ){
+        if((AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") &&!objArchitecte.validerExigencesDeFormatArchi())
+                || ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") && !objGeologue.validerExigencesGeo() )
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && !objPsycologue.validerExigencesPsy())
+                || AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && !objPodiatre.validerExigencespPod())
+        ){
             nbrTotDecIncompletesOuInvalides++ ;
 
-        }else if ((AnalyseurJson.recupererOrdre().equals("architectes") && !objArchitecte.statusCompletArch())
-                || (AnalyseurJson.recupererOrdre().equals("Géologues") &&!objGeologue.statusCompletGeo())
-                || (AnalyseurJson.recupererOrdre().equals("psychologue") &&!objPsycologue.statusCompletPsycho())
-                || (AnalyseurJson.recupererOrdre().equals("podiatre") &&!objPodiatre.statusCompletPod())) {
+        }else if ((AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") && !objArchitecte.statusCompletArch())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") &&!objGeologue.statusCompletGeo())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") &&!objPsycologue.statusCompletPsycho())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") &&!objPodiatre.statusCompletPod())) {
             nbrTotDecIncompletesOuInvalides++ ;
 
         }
@@ -92,9 +92,9 @@ public class Statistiques {
     public int nbrDeclarationTraitees() {
         int nbrTotDecTraitees = 0;
         if(AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") ||
-                AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologue") ||
+                AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") ||
                 AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") ||
-                AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatre")){
+                AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres")){
             nbrTotDecTraitees++;
         }
         return nbrTotDecTraitees ;
@@ -177,7 +177,7 @@ public class Statistiques {
      */
     public int nbrtDecValideCompletesArch() throws ParseException {
         int nbrTotDecValidesEtCompletesArchi = 0;
-        if (AnalyseurJson.recupererOrdre().equals("architectes") && objArchitecte.statusCompletArch())
+        if (AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") && objArchitecte.statusCompletArch())
             nbrTotDecValidesEtCompletesArchi++;
         return nbrTotDecValidesEtCompletesArchi;
     }
@@ -188,7 +188,7 @@ public class Statistiques {
      */
     public int nbrtDecValideCompletesGeo() throws ParseException {
         int nbrTotDecValidesEtCompletesGeo = 0;
-        if (AnalyseurJson.recupererOrdre().equals("Géologues") && objGeologue.statusCompletGeo())
+        if (AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") && objGeologue.statusCompletGeo())
             nbrTotDecValidesEtCompletesGeo++;
         return nbrTotDecValidesEtCompletesGeo;
     }
@@ -199,7 +199,7 @@ public class Statistiques {
      */
     public int nbrtDecValideCompletesPsy() throws ParseException {
         int nbrTotDecValidesEtCompletesPsy = 0;
-        if(AnalyseurJson.recupererOrdre().equals("psychologues") && objPsycologue.statusCompletPsycho ())
+        if(AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && objPsycologue.statusCompletPsycho ())
             nbrTotDecValidesEtCompletesPsy++;
         return nbrTotDecValidesEtCompletesPsy;
     }
@@ -210,7 +210,7 @@ public class Statistiques {
      */
     public int nbrTotDecValidesCompletesPod() throws ParseException {
         int nbrTotDecValidesEtCompletesPod = 0;
-        if(AnalyseurJson.recupererOrdre().equals("podiatre") && objPodiatre.statusCompletPod ()){
+        if(AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && objPodiatre.statusCompletPod ()){
             nbrTotDecValidesEtCompletesPod ++ ;
         }
         return nbrTotDecValidesEtCompletesPod;
@@ -222,7 +222,7 @@ public class Statistiques {
      */
     public int nbrDeclValideIncompleteArch() throws ParseException {
         int nbrTotDecValidesEtIncompletesArchi = 0;
-        if (AnalyseurJson.recupererOrdre().equals("architectes") && !objArchitecte.statusCompletArch())
+        if (AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") && !objArchitecte.statusCompletArch())
             nbrTotDecValidesEtIncompletesArchi++;
         return nbrTotDecValidesEtIncompletesArchi;
     }
@@ -233,7 +233,7 @@ public class Statistiques {
      */
     public int nbrDeclValideIncompleteGeo() throws ParseException {
         int  nbrTotDecValidesEtIncompletesGeo = 0;
-        if ( AnalyseurJson.recupererOrdre().equals("Géologues") && !objGeologue.statusCompletGeo())
+        if ( AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") && !objGeologue.statusCompletGeo())
             nbrTotDecValidesEtIncompletesGeo++;
         return nbrTotDecValidesEtIncompletesGeo;
     }
@@ -244,7 +244,7 @@ public class Statistiques {
      */
     public int nbrDeclValideIncompletePsy() throws ParseException {
         int nbrTotDecValidesEtIncompletesPsy = 0;
-        if (AnalyseurJson.recupererOrdre().equals("psychologues") && !objPsycologue.statusCompletPsycho())
+        if (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && !objPsycologue.statusCompletPsycho())
             nbrTotDecValidesEtIncompletesPsy++;
         return nbrTotDecValidesEtIncompletesPsy;
     }
@@ -255,7 +255,7 @@ public class Statistiques {
      */
     public int nbrTotDecValidesIncompletesPod() throws ParseException {
         int nbrTotDecValidesEtIncompletesPod = 0;
-        if(AnalyseurJson.recupererOrdre().equals("podiatre") && !objPodiatre.statusCompletPod ()){
+        if(AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && !objPodiatre.statusCompletPod ()){
             nbrTotDecValidesEtIncompletesPod ++ ;
         }
 
@@ -266,12 +266,12 @@ public class Statistiques {
      * cette methode calcule le nombre de declarations avec un numero de permis invalide
      * @return
      */
-    public int nbrDeclAvecPermisInvalide() { //-- pour cette methode il faut ajouter dans le if la validation de no de permis de Geologue
+    public int nbrDeclAvecPermisInvalide() {
         int nbrTotDecSoumisesAvecNumPermisInvalide = 0;
-        if((AnalyseurJson.recupererOrdre().equals("architectes") &&!objArchitecte.validernumPermis())
-                || (AnalyseurJson.recupererOrdre().equals("podiatre") && !objPodiatre.validernumPermis())
-                || (AnalyseurJson.recupererOrdre().equals("psychologues") && !objPsycologue.validernumPermis())
-                || (AnalyseurJson.recupererOrdre().equals("Géologues") && !objGeologue.validerNumPremis())) {
+        if((AnalyseurJson.recupererOrdre().equalsIgnoreCase("architectes") &&!objArchitecte.validernumPermis())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("podiatres") && !objPodiatre.validernumPermis())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("psychologues") && !objPsycologue.validernumPermis())
+                || (AnalyseurJson.recupererOrdre().equalsIgnoreCase("Géologues") && !objGeologue.validerNumPremis())) {
             nbrTotDecSoumisesAvecNumPermisInvalide++;
         }
         return nbrTotDecSoumisesAvecNumPermisInvalide;
@@ -420,3 +420,4 @@ public class Statistiques {
     }
 
 }
+

@@ -1,11 +1,12 @@
 
-import net.sf.json.JSONException;
+/**
+ * Cette classe permet d'executer le logiciel
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 20 decembre 2022
+ */
 
-import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.text.ParseException;
-import java.util.ArrayList;
-
 public class Executable {
 
     public static void main (String [] args) throws ParseException, IOException {

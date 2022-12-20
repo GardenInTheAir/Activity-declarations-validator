@@ -34,22 +34,7 @@ class PsychologueTest {
     }
 
     @Test
-    void CalculerHeuresCours() throws ParseException {
-        //Assertions.assertEquals(22, psycho.calculerHeuresCours());
-    }
-
-    @Test
-    void calculerHeuresConferences() throws ParseException {
-        //Assertions.assertEquals(0,psycho.calculerHeuresConferences());
-    }
-
-    @Test
-    void calculerHeuresCategoriesMin17h() throws ParseException {
-        //Assertions.assertEquals(0,psycho.calculerHeuresCategoriesMin17h());
-    }
-
-    @Test
-    void calculerTotalHeuresCycle() throws ParseException {
+    void calculerTotalHeuresCycle() {
         Assertions.assertEquals(10,psycho.calculerTotalHeuresCyclePsy());
     }
 
@@ -60,12 +45,12 @@ class PsychologueTest {
     }
 
     @Test
-    void verifierMinHeuresCategories17h() throws ParseException {
+    void verifierMinHeuresCategories17h()  {
         Assertions.assertFalse(psycho.verifierMinHeuresCategories17h());
     }
 
     @Test
-    void verifierMinHeuresCycle() throws ParseException {
+    void verifierMinHeuresCycle() {
         Assertions.assertFalse(psycho.verifierMinHeuresCycle());
     }
 
@@ -103,13 +88,6 @@ class PsychologueTest {
     }
 
     @Test
-    void msgErreurDateEtActivitesNonReconnues() {
-        assertThrows(ParseException.class, () -> {
-            psycho.msgErreurDateEtActivitesNonReconnues();
-        });
-    }
-
-    @Test
     void msgErreurGlobal() {
         assertThrows(ParseException.class, () -> {
             psycho.msgErreurGlobal();
@@ -126,5 +104,10 @@ class PsychologueTest {
     @Test
     void validernumPermis() {
         Assertions.assertTrue(psycho.validernumPermis());
+    }
+
+    @Test
+    void validerExigencesPsy() throws ParseException {
+        Assertions.assertTrue(psycho.validerExigencesPsy());
     }
 }

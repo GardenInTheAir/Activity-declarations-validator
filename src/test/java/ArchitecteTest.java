@@ -22,7 +22,7 @@ class ArchitecteTest {
     AnalyseurJson fichier;
     Architecte architecte;
 
-    ArchitecteTest() throws ParseException {
+    ArchitecteTest() {
     }
 
     @BeforeEach
@@ -66,17 +66,6 @@ class ArchitecteTest {
     }
 
     @Test
-    void msgErreurCycleArchInvalide() {
-        String message1 = "";
-        String message3 = null;
-        String message2 = "Cycle non valide.";
-
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-        Assertions.assertEquals(message1, architecte.msgErreurCycleArchInvalide());
-
-    }
-    @Test
     void msgErreurs1()  {
         assertThrows(NullPointerException.class,
                 () -> architecte.msgErreurs());
@@ -90,11 +79,6 @@ class ArchitecteTest {
         });
 
     }
-//    @Test
-//    public void validerFormatEtExigence (){
-//        Assertions.assertTrue(architecte.validerFormatEtExigence ());
-//
-//    }
 
     @Test
     void creationDeFichierDeSortieArch() {
@@ -134,10 +118,4 @@ class ArchitecteTest {
     void calculeTotaleCycleArch() {
         Assertions.assertEquals(0,architecte.calculeTotaleCycleArch());
     }
-
-
-//    @Test
-//    void calculeTotaleCycle() {
-//        Assertions.assertEquals(0,architecte.calculeTotaleCycle());
-//    }
 }

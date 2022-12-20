@@ -1,9 +1,13 @@
+/**
+ * cette elletraitent les fichiers entrer en format Json
+ * @auteurs : Fatima Zahra Kabbou, Hassina Hamadache, Nour Abdou.
+ * @date : 20 decembre 2022
+ */
 
 import net.sf.json.JSONException;
-
-        import java.io.FileNotFoundException;
-        import java.io.IOException;
-        import java.text.ParseException;
+import java.io.FileNotFoundException;
+import java.io.IOException;
+import java.text.ParseException;
 
 public class TraitementDeToutLesFichiers {
 

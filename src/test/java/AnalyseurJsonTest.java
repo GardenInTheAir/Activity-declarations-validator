@@ -67,8 +67,8 @@ class AnalyseurJsonTest {
     @Test
     void testerDateValide () throws ParseException {
         Assertions.assertTrue(fichier.validerDate("2022-04-01", DATE_AVANT, DATE_APRES ));
-        //Assertions.assertTrue(fichier.validerDate("2022-06-01", DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX ));
-        //Assertions.assertTrue(fichier.validerDate("2022-06-01", DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE));
+        Assertions.assertTrue(fichier.validerDate("2022-06-01", DATE_AVANT_ARCH_DEUX, DATE_APRES_ARCH_DEUX ));
+        Assertions.assertTrue(fichier.validerDate("2022-06-01", DATE_AVANT_ARCH_PRE, DATE_APRES_ARCH_PRE));
     }
     @Test
     void testerVerifierDate () {
@@ -77,7 +77,7 @@ class AnalyseurJsonTest {
     @Test
     void testerValiderCycle() {
 
-        Assertions.assertTrue(fichier.validerCycle("2019-2022"));
+        Assertions.assertTrue(fichier.validerCycle("2019-2023"));
     }
     @Test
     void validerHeuresTransfere() {
@@ -98,21 +98,6 @@ class AnalyseurJsonTest {
         int nbr = 42;
         String cycle = "2021-2023";
         Assertions.assertTrue(fichier.statusComplet(cycle,min, nbr));
-    }
-    @Test
-    void verifierHeuresSupA10 (){
-           Assertions.assertTrue(fichier.verifierHeuresSupA10 ());
-    }
-    @Test
-    void calculerHeuresCycle() throws ParseException {
-        Date DATE_AVANT = dateFormat.parse( "2019-05-31" );
-        Date DATE_APRES = dateFormat.parse( "2022-06-02" );
-           //Assertions.assertEquals(38, fichier.calculerHeuresCycle(DATE_AVANT, DATE_APRES));
-    }
-    @Test
-    void testerEstChiffres () {
-
-       // Assertions.assertTrue(fichier.estChiffres("01234"));
     }
     @Test
     void testerValiderHeureMax () {
@@ -162,7 +147,7 @@ class AnalyseurJsonTest {
            ArrayList <Object> msgErreurs = new ArrayList<>();
 
         assertThrows(ParseException.class, () -> {
-            fichier.msgErreurMax10hParJour(msgErreurs, DATE_AVANT, DATE_APRES);
+            fichier.msgErreurMax10hParJour(msgErreurs);
         });
     }
 
@@ -196,54 +181,17 @@ class AnalyseurJsonTest {
        Assertions.assertEquals(msgErr2,fichier.msgErreurHeuresTransferees());
        System.out.println(fichier.msgErreurHeuresTransferees());
    }
-   @Test
-   void msgErreurCategoPrincip() throws ParseException {
-//       Date datAvant = DATE_AVANT;
-//       Date datApres = DATE_APRES;
-//       String msgErr1 = "Le nombre d'heures déclarées dans les categories " + fichier.CATEGORIES_PRINCIPALES + " est de "
-//               + fichier.calculerHeuresPrincipales(datAvant,datApres) + ". Il faut avoir au moins 17 heures dans ces catégories.";
-//       String msgErr3 = null;
-//       String msgErr4 = "";
-//       Assertions.assertEquals(msgErr3,fichier.msgErreurCategoPrincip(datAvant,datApres));
-//       System.out.println(fichier.msgErreurCategoPrincip(datAvant,datApres));
-   }
 
-   @Test
-    void extraireDate () throws ParseException {
-       System.out.println(fichier.extraireDate (DATE_AVANT, DATE_APRES));
-   }
-   @Test
-    void msgErreurActivitesNonReconnues() {
-       System.out.println(fichier.msgErreurActivitesNonReconnues(fichier.CATEGORIES));
-
-   }
     @Test
-    void ensembleDeMsgErreurs() throws ParseException {
+    void ensembleDeMsgErreurs() {
         String cycle = "2021-2023";
         Date datAvant = DATE_AVANT;
         Date datApres = DATE_APRES;
         assertThrows(ParseException.class, () -> {
-            fichier.ensembleDeMsgErreurs(cycle, datAvant, datApres);
+            fichier.ensembleDeMsgErreurs(cycle);
         });
     }
     @Test
-
-    void msgErreurs() throws ParseException {
-        String cycle ="2021-2023";
-        Date datAvant = DATE_AVANT;
-        Date datApres = DATE_APRES;
-
-        //System.out.println(fichier.msgErreurs(cycle, datAvant, datApres));
-
-    }
-    @Test
-    void validerHeuresCycleArchi() throws ParseException {
-        Date datAvant = DATE_AVANT;
-        Date datApres = DATE_APRES;
-        //Assertions.assertTrue(fichier.validerHeuresCycleArchi(datAvant, datApres));
-
-    }
-   /* @Test
     void creerFichierSortieOrdreInvalide (){
 
         assertThrows(ParseException.class, () -> {
@@ -261,14 +209,14 @@ class AnalyseurJsonTest {
             fichier.sauvegarder(fichier.creerFichierSortieOrdreInvalide (),"src/main/resources/resultat.json");
         });
 
-    }*/
+    }
 
 
     @Test
     void validerNumPermis() {
 
-        //Assertions.assertTrue(fichier.validerFormatChaine("T23443", "[AT][0-9]{4}"));
-       //Assertions.assertTrue(AnalyseurJson.validerFormatChaine("83723-34", "[0-9]{5}[-][0-9]{2}"));
+        Assertions.assertTrue(fichier.validerFormatChaine("T23443", "[AT][0-9]{4}"));
+       Assertions.assertTrue(AnalyseurJson.validerFormatChaine("83723-34", "[0-9]{5}[-][0-9]{2}"));
         Assertions.assertTrue(AnalyseurJson.validerFormatChaine("83423", "[0-9]{5}"));
     }
 
@@ -278,17 +226,11 @@ class AnalyseurJsonTest {
         char NOM = nom.charAt(0);
         String prenom = "fatima".toUpperCase();
         char PRENOM = prenom.charAt(0);
-        //Assertions.assertTrue(fichier.validerNumero_De_Permis("[AT][0-9]{4}"));
-        //Assertions.assertTrue(fichier.validerNumero_De_Permis("[0-9]{5}[-][0-9]{2}"));
-        //Assertions.assertTrue(fichier.validerNumero_De_Permis("[0-9]{5}"));
+        Assertions.assertTrue(fichier.validerNumero_De_Permis("[AT][0-9]{4}"));
+        Assertions.assertTrue(fichier.validerNumero_De_Permis("[0-9]{5}[-][0-9]{2}"));
+        Assertions.assertTrue(fichier.validerNumero_De_Permis("[0-9]{5}"));
         Assertions.assertTrue(fichier.validerNumero_De_Permis("[0-9]{4}"));
     }
-
-
-//    @Test
-//    void calculerHeuresctegorie() throws ParseException {
-//        Assertions.assertEquals(22,fichier.calculerHeurescategorie(DATE_AVANT,DATE_APRES,"cours"));
-//    }
 
     @Test
     void heuresTransfereValide() {
@@ -408,11 +350,6 @@ class AnalyseurJsonTest {
     }
 
     @Test
-    void calculeTotaleCycle() {
-        Assertions.assertEquals(0,fichier.calculeTotaleCycle());
-    }
-
-    @Test
     void testValiderFormatEtExigence() {
         Assertions.assertTrue(fichier.validerFormatEtExigence());
     }
@@ -434,5 +371,10 @@ class AnalyseurJsonTest {
     @Test
     void validerActivite() {
         Assertions.assertTrue(fichier.validerActivite());
+    }
+
+    @Test
+    void retournerGenre() {
+        Assertions.assertEquals("", fichier.retournerGenre());
     }
 }

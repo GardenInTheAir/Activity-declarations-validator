@@ -38,27 +38,8 @@ class GeologuesTest {
 
     }
 
-
     @Test
-    void testerCalculerHeuresCours() throws ParseException {
-
-        //Assertions.assertEquals(23,geo.calculerHeuresCours());
-    }
-
-    @Test
-    void testerCalculerHeuresProjetDeRech() throws ParseException {
-
-        //Assertions.assertEquals(0,geo.calculerHeuresProjetDeRech());
-    }
-
-    @Test
-    void testerCalculerHeuresGroupeDeDiscussion() throws ParseException {
-
-        //Assertions.assertEquals(18,geo.calculerHeuresGroupeDeDiscussion());
-    }
-
-    @Test
-    void testerCalculerHeuresListeMin17() throws ParseException {
+    void testerCalculerHeuresListeMin17() {
 
         Assertions.assertEquals(17,geo.calculerNbrHrsMin17());
 
@@ -106,22 +87,18 @@ class GeologuesTest {
     }
     @Test
     void verifierMinHeuresCours() throws ParseException {
-        System.out.println(geo.verifierMinHeuresCours());
         Assertions.assertTrue(geo.verifierMinHeuresCours());
     }
     @Test
     void verifierMinHrsProjetDeRech() throws ParseException {
-        System.out.println(geo.verifierMinHrsProjetDeRech());
         Assertions.assertTrue(geo.verifierMinHrsProjetDeRech());
     }
     @Test
     void verifierMinHeuresCategories17h() throws ParseException {
-        System.out.println(geo.verifierMinHeuresCategories17h());
         Assertions.assertTrue(geo.verifierMinHeuresCategories17h());
     }
     @Test
     void verifierMinHeuresCycle() throws ParseException {
-        System.out.println(geo.verifierMinHeuresCycle());
         Assertions.assertTrue(geo.verifierMinHeuresCycle());
     }
     @Test
@@ -139,16 +116,9 @@ class GeologuesTest {
         });
 
     }
-    @Test
-    void msgErreurDateEtActivitesNonReconnues () {
-        assertThrows(ParseException.class, () -> {
-            geo.msgErreurDateEtActivitesNonReconnues ();
-        });
-
-    }
 
     @Test
-    void msgErreurGlobal() throws ParseException {
+    void msgErreurGlobal()  {
         assertThrows(ParseException.class, () -> {
             geo.msgErreurGlobal();
             System.out.println(geo.msgErreurGlobal());
@@ -176,5 +146,10 @@ class GeologuesTest {
     @Test
     void validerNumPremis() {
         Assertions.assertTrue(geo.validerNumPremis());
+    }
+
+    @Test
+    void validerExigencesGeo() throws ParseException {
+        Assertions.assertTrue(geo.validerExigencesGeo());
     }
 }
